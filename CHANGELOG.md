@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.5.0-rc2 · 5 December 2026
+
+- Configured FastAPI to use CoreNex-owned logs and Prometheus metrics consistently across environments. Native framework telemetry is disabled.
+
 ## v0.5.0-rc1 · 5 December 2026
 
 - Added the integrated FastAPI gateway and role-specific Streamlit workspace.

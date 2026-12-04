@@ -12,6 +12,7 @@ from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field
+from corenex.api_policy import NATIVE_TELEMETRY
 
 from corenex.ingestion.acquisition import digest
 from .benchmark import LABELS, from_tags
@@ -188,7 +189,7 @@ def create_app(loader=load_engine):
         app.state.engine = loader()
         yield
 
-    service = FastAPI(title="CoreNex skill extraction", version="2.0.0", lifespan=startup)
+    service = FastAPI(title="CoreNex skill extraction", version="2.0.0", lifespan=startup, telemetry=NATIVE_TELEMETRY)
 
     @service.get("/health")
     def health(request: Request):

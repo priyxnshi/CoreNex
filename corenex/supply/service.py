@@ -8,6 +8,7 @@ from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import Field, HttpUrl, TypeAdapter, model_validator
+from corenex.api_policy import NATIVE_TELEMETRY
 
 from .estimate import Code, Contract
 from .recommend import emerging, ranked, recommendation
@@ -63,7 +64,7 @@ def create_app(release=None, readiness=None, curriculum=None):
         if len(set(keys)) != len(keys):
             raise ValueError("duplicate reviewed institution and year")
         curricula.update({key: row.model_dump(mode="json") for key, row in zip(keys, reviewed, strict=True)})
-    app = FastAPI(title="CoreNex skill supply and gaps", version="4.0.0")
+    app = FastAPI(title="CoreNex skill supply and gaps", version="4.0.0", telemetry=NATIVE_TELEMETRY)
 
     def selection(geo, occ, month, horizon, taxonomy, crosswalk):
         if month.day != 1:

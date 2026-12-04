@@ -22,6 +22,7 @@ from psycopg import OperationalError
 from psycopg.errors import UniqueViolation
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from corenex.api_policy import NATIVE_TELEMETRY
 from corenex.forecasting.service import create_app as forecast_app
 from corenex.supply.service import create_app as supply_app
 
@@ -145,6 +146,7 @@ def create_app(
         docs_url=None if settings.mode == "production" else "/docs",
         openapi_url=None if settings.mode == "production" else "/openapi.json",
         redoc_url=None,
+        telemetry=NATIVE_TELEMETRY,
     )
     limiter = RateLimit()
     inference_lock = Lock()

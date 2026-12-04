@@ -7,6 +7,7 @@ from typing import Annotated, Literal
 
 from fastapi import FastAPI, Query
 from pydantic import BaseModel
+from corenex.api_policy import NATIVE_TELEMETRY
 
 from .settings import DATA, POLICY
 
@@ -44,7 +45,7 @@ def create_app(release=None, readiness=None):
         release = json.loads(Path(os.environ["CORENEX_FORECAST_RELEASE"]).read_text(encoding="utf-8"))
     indexed = {(row["key"]["skill_id"], row["key"]["geography"], row["key"]["occupation"]): row
                for row in release["series"]} if release else {}
-    app = FastAPI(title="CoreNex monthly skill demand forecasting", version="3.0.0")
+    app = FastAPI(title="CoreNex monthly skill demand forecasting", version="3.0.0", telemetry=NATIVE_TELEMETRY)
 
     @app.get("/v1/forecasts/readiness")
     def readiness_report():

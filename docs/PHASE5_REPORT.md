@@ -1,6 +1,6 @@
 # CoreNex Phase 5 integration and release report
 
-**Release v0.5.0-rc1 · 5 December 2026.** CoreNex is integrated for local evaluation, with a separate synthetic demonstration. Market forecast, supply-gap and expert acceptance remain evidence gated.
+**Release v0.5.0-rc2 · 5 December 2026.** CoreNex is integrated for local evaluation, with a separate synthetic demonstration. Market forecast, supply-gap and expert acceptance remain evidence gated.
 
 ## Architecture
 
@@ -77,4 +77,4 @@ Verification exercised the actual PostgreSQL warehouse load, database role restr
 
 The next acceptance work is to collect the approved India job-description holdout, comparable posting series, audited entrant-seat calibration and representative assessed entrant flows. Faculty agreement, dashboard usefulness ratings, production container deployment, concurrency at scale and model promotion await those evaluations and deployment approval.
 
-[GitHub release](https://github.com/priyxnshi/CoreNex/releases/tag/v0.5.0-rc1) · [DagsHub repository](https://dagshub.com/priyxnshi/CoreNex) · [DagsHub experiments](https://dagshub.com/priyxnshi/CoreNex.mlflow/#/experiments) · [Deployment](DEPLOYMENT_PHASE5.md) · [User guide](USER_GUIDE_PHASE5.md)
+[GitHub release](https://github.com/priyxnshi/CoreNex/releases/tag/v0.5.0-rc2) · [DagsHub repository](https://dagshub.com/priyxnshi/CoreNex) · [DagsHub experiments](https://dagshub.com/priyxnshi/CoreNex.mlflow/#/experiments) · [Deployment](DEPLOYMENT_PHASE5.md) · [User guide](USER_GUIDE_PHASE5.md)
