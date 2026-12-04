@@ -27,3 +27,14 @@
 | SkillSpan | 4,800 train, 3,174 validation and 3,569 test rows. Unique identical token sequences across pairs were 151 train/validation, 174 train/test and 159 validation/test. Reused source-index keys do not establish whether the underlying posting was shared. |
 
 The [phase checklist](docs/PHASE1_CHECKLIST.md) captures intended steps. [Pipeline documentation](PIPELINE_DOCUMENTATION.md) includes the reproducible commands and credential configuration. [Known limitations](KNOWN_LIMITATIONS.md) records remaining evidence gaps.
+
+## Phase 2 checks
+
+| Check | Result |
+| --- | --- |
+| `python -m pip check` in Phase 2 environment | No broken requirements. |
+| `python -m pytest -q tests/test_phase2.py` with artifact tests enabled | 8 passed, including real BERT and ESCO index loading, API schema, offsets, input validation, overlap, annotation grouping and abstention. Dependency deprecation warnings from Starlette and FAISS were observed. |
+| Phase 1 tests with PostgreSQL | 17 passed. |
+| ESCO full skills extraction and linked index | 14,359 normalized active skills and 108 active indexed concepts. File hashes verified. |
+| Authenticated DagsHub cache push and fresh pull | 11 cache objects fetched and nine output files materialized. Both pointers reported up to date. |
+| Six-epoch BERT and dictionary | BERT 0.294 and dictionary 0.176 test micro F1 on 3,568 SkillSpan rows. [Exact metrics](reports/phase2/skillspan-evaluation.json) |

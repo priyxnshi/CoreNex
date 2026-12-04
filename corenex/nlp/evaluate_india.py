@@ -14,7 +14,7 @@ def evaluate(engine, gold):
     counts = {"hard_skill": [0, 0, 0], "soft_skill": [0, 0, 0]}
     for text, actual in gold:
         predicted = {
-            ("soft_skill" if category(text[start:end], label, "job_description") == "soft_skill"
+            ("soft_skill" if category(text[start:end], label) == "soft_skill"
              else "hard_skill", start, end)
             for label, start, end, _ in engine.spans(text)
         }

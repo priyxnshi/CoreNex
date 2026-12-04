@@ -64,6 +64,10 @@ class ExtractResponse(BaseModel):
     skills: list[Skill]
 
 
+class UnsupportedInput(ValueError):
+    """The supplied text is outside the extractor's input contract."""
+
+
 def review_reason(phrase, status, context="", candidates=()):
     if status == "ambiguous":
         return "disambiguate_taxonomy_candidates"
@@ -115,13 +119,13 @@ class Engine:
                                    float(values[start:end].mean())))
         return sorted(result, key=lambda span: (span[1], span[2], span[0]))
 
-    def extract(self, text, document_kind):
+    def extract(self, text):
         normalized = prepare(text)
         if not normalized.strip() or not any(char.isalnum() for char in normalized):
-            raise ValueError("Text must contain readable content after preprocessing.")
+            raise UnsupportedInput("Text must contain readable content after preprocessing.")
         detected = language(normalized)
         if self.model is not None and detected not in {"en", "und"}:
-            raise ValueError("This checkpoint supports English text.")
+            raise UnsupportedInput("This checkpoint supports English text.")
         spans = self.spans(normalized)
         phrases = [normalized[start:end] for _, start, end, _ in spans]
         skills = []
@@ -129,7 +133,7 @@ class Engine:
             label, start, end, confidence = span
             status, accepted = decide(alternatives, threshold=self.linker.threshold, margin=self.linker.margin)
             skills.append(Skill(
-                phrase=phrase, start=start, end=end, category=category(phrase, label, document_kind),
+                phrase=phrase, start=start, end=end, category=category(phrase, label),
                 extraction_layer=label, extraction_confidence=confidence, mapping_status=status,
                 taxonomy_id=accepted["taxonomy_id"] if accepted else None,
                 canonical_name=accepted["canonical_name"] if accepted else None,
@@ -180,9 +184,9 @@ def create_app(loader=load_engine):
     def extract(body: ExtractRequest, request: Request):
         engine = request.app.state.engine
         try:
-            result = engine.extract(body.text, body.document_kind)
-        except ValueError as error:
-            raise HTTPException(422, "Text could not be processed by the configured extractor.") from error
+            result = engine.extract(body.text)
+        except UnsupportedInput as error:
+            raise HTTPException(422, str(error)) from error
         LOG.info("extraction mode=%s document_kind=%s length=%d count=%d",
                  engine.mode, body.document_kind, len(body.text), len(result.skills))
         return result

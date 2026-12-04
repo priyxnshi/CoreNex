@@ -1,0 +1,981 @@
+{
+  "benchmark": "SkillSpan English posting sentences",
+  "dataset": {
+    "revision": "33062e6bd0e03a5e01ae299ce0518f4613ef4298",
+    "sha256": {
+      "train": "5e884c3426087d14fc437d328eb72132082edbfe1e776292ae0e6e9b36c1e1f6",
+      "validation": "3732937c6869fe191c749b4efe7ffd597ce84eea1192f09b7fe3bd1eb459e2b4",
+      "test": "8438eda34939a5877b984ea5daf9e6ff39b2d5c7e3d73cca0499d3de3784d24a"
+    },
+    "splits": {
+      "train": {
+        "published_rows": 4800,
+        "orphan_i_excluded": [],
+        "posting_groups": 140,
+        "sources": {
+          "tech": 3133,
+          "house": 1667
+        },
+        "word_length_p50_p95_max": [
+          14.0,
+          53.0,
+          748.0
+        ],
+        "labels": {
+          "skill": {
+            "O": 83382,
+            "B": 2221,
+            "I": 7850
+          },
+          "knowledge": {
+            "O": 87888,
+            "B": 2969,
+            "I": 2596
+          }
+        },
+        "cross_split_text_excluded": 1025,
+        "used": 3775
+      },
+      "validation": {
+        "published_rows": 3174,
+        "orphan_i_excluded": [],
+        "posting_groups": 58,
+        "sources": {
+          "tech": 2156,
+          "house": 1018
+        },
+        "word_length_p50_p95_max": [
+          10.0,
+          34.0,
+          80.0
+        ],
+        "labels": {
+          "skill": {
+            "O": 35190,
+            "B": 1070,
+            "I": 3797
+          },
+          "knowledge": {
+            "O": 38051,
+            "B": 1093,
+            "I": 913
+          }
+        },
+        "cross_split_text_excluded": 688,
+        "used": 2486
+      },
+      "test": {
+        "published_rows": 3569,
+        "orphan_i_excluded": [
+          978
+        ],
+        "posting_groups": 65,
+        "sources": {
+          "tech": 2285,
+          "house": 1283
+        },
+        "word_length_p50_p95_max": [
+          9.0,
+          32.0,
+          149.0
+        ],
+        "labels": {
+          "skill": {
+            "O": 38554,
+            "B": 1090,
+            "I": 3133
+          },
+          "knowledge": {
+            "O": 40693,
+            "B": 1173,
+            "I": 911
+          }
+        },
+        "cross_split_text_excluded": 0,
+        "used": 3568
+      }
+    }
+  },
+  "dictionary_sources": {
+    "version": "v1.2.0",
+    "scope": "phase1_software_developer",
+    "phase1_ESCO_sha256": "36150495fca62e3cce1022751f96ea596f6635ef30f534d31eba9d18b34ac213",
+    "phase1_ONET_sha256": "400b620dab93cb8bf3f7881801f19bdf7a73b59b0bf002a906c758073a03c39c"
+  },
+  "training": {
+    "name": "google/bert_uncased_L-2_H-128_A-2",
+    "revision": "30b0a37ccaaa32f332884b96992754e246e48c5f",
+    "seed": 41,
+    "epochs": 6,
+    "batch_size": 32,
+    "learning_rate": 0.00015,
+    "max_length": 160,
+    "threads": 2,
+    "inside_weight": 2.5
+  },
+  "device": "cpu",
+  "training_seconds": 14633.203860999987,
+  "checkpoint_version": "skillspan-bert-20261204T125722Z",
+  "checkpoint_sha256": "b8bbf830ad2382f8cf2458c732ea8d9bb255b1ee3e3d60463e061a559d9919b4",
+  "best_epoch": 6,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.5455979610027786,
+      "validation": {
+        "precision": 0.18269602162997295,
+        "recall": 0.22102803738317758,
+        "f1": 0.2000422922393741,
+        "tp": 473,
+        "fp": 2116,
+        "fn": 1667
+      }
+    },
+    {
+      "epoch": 2,
+      "loss": 0.35029404146498655,
+      "validation": {
+        "precision": 0.19271948608137046,
+        "recall": 0.29439252336448596,
+        "f1": 0.23294509151414308,
+        "tp": 630,
+        "fp": 2639,
+        "fn": 1510
+      }
+    },
+    {
+      "epoch": 3,
+      "loss": 0.2788424570158863,
+      "validation": {
+        "precision": 0.21361855980717084,
+        "recall": 0.33130841121495325,
+        "f1": 0.25975453379739877,
+        "tp": 709,
+        "fp": 2610,
+        "fn": 1431
+      }
+    },
+    {
+      "epoch": 4,
+      "loss": 0.23310617829510802,
+      "validation": {
+        "precision": 0.23960463531015677,
+        "recall": 0.32850467289719626,
+        "f1": 0.2770989357508869,
+        "tp": 703,
+        "fp": 2231,
+        "fn": 1437
+      }
+    },
+    {
+      "epoch": 5,
+      "loss": 0.19866398659087825,
+      "validation": {
+        "precision": 0.22687094873305833,
+        "recall": 0.3598130841121495,
+        "f1": 0.27827972533429707,
+        "tp": 770,
+        "fp": 2624,
+        "fn": 1370
+      }
+    },
+    {
+      "epoch": 6,
+      "loss": 0.17212129983342284,
+      "validation": {
+        "precision": 0.22810994616038538,
+        "recall": 0.37616822429906543,
+        "f1": 0.2840007055918151,
+        "tp": 805,
+        "fp": 2724,
+        "fn": 1335
+      }
+    }
+  ],
+  "mlflow_run_id": "562602b082db447da344c1166a6f8444",
+  "dictionary_validation": {
+    "micro": {
+      "precision": 0.484472049689441,
+      "recall": 0.10934579439252337,
+      "f1": 0.17842165459397635,
+      "tp": 234,
+      "fp": 249,
+      "fn": 1906
+    },
+    "classes": {
+      "skill": {
+        "precision": 0.3684210526315789,
+        "recall": 0.01981132075471698,
+        "f1": 0.03760071620411817,
+        "tp": 21,
+        "fp": 36,
+        "fn": 1039
+      },
+      "knowledge": {
+        "precision": 0.5,
+        "recall": 0.19722222222222222,
+        "f1": 0.28286852589641437,
+        "tp": 213,
+        "fp": 213,
+        "fn": 867
+      }
+    },
+    "boundary_confusion": {
+      "none -> knowledge": 209,
+      "knowledge -> none": 867,
+      "knowledge -> knowledge": 213,
+      "skill -> none": 1035,
+      "skill -> skill": 21,
+      "none -> skill": 36,
+      "skill -> knowledge": 4
+    },
+    "examples": {
+      "false_positive": [
+        {
+          "row": 1,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            6,
+            7
+          ]
+        },
+        {
+          "row": 1,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            7,
+            8
+          ]
+        },
+        {
+          "row": 22,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            7,
+            8
+          ]
+        },
+        {
+          "row": 34,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            11,
+            13
+          ]
+        },
+        {
+          "row": 35,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            7,
+            8
+          ]
+        },
+        {
+          "row": 35,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            9,
+            10
+          ]
+        },
+        {
+          "row": 37,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            5,
+            7
+          ]
+        },
+        {
+          "row": 38,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            0,
+            1
+          ]
+        },
+        {
+          "row": 41,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            0,
+            1
+          ]
+        },
+        {
+          "row": 41,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            4,
+            5
+          ]
+        },
+        {
+          "row": 41,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            8,
+            9
+          ]
+        },
+        {
+          "row": 41,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            13,
+            14
+          ]
+        }
+      ],
+      "false_negative": [
+        {
+          "row": 13,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            0,
+            1
+          ]
+        },
+        {
+          "row": 13,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            1,
+            3
+          ]
+        },
+        {
+          "row": 13,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            3,
+            5
+          ]
+        },
+        {
+          "row": 19,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            0,
+            1
+          ]
+        },
+        {
+          "row": 19,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            1,
+            2
+          ]
+        },
+        {
+          "row": 19,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            3,
+            4
+          ]
+        },
+        {
+          "row": 19,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            4,
+            5
+          ]
+        },
+        {
+          "row": 21,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            8,
+            10
+          ]
+        },
+        {
+          "row": 21,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            11,
+            12
+          ]
+        },
+        {
+          "row": 21,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            12,
+            13
+          ]
+        },
+        {
+          "row": 22,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            13,
+            16
+          ]
+        },
+        {
+          "row": 22,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            16,
+            19
+          ]
+        }
+      ]
+    }
+  },
+  "dictionary_test": {
+    "micro": {
+      "precision": 0.5524475524475524,
+      "recall": 0.10472823685373397,
+      "f1": 0.1760772659732541,
+      "tp": 237,
+      "fp": 192,
+      "fn": 2026
+    },
+    "classes": {
+      "skill": {
+        "precision": 0.2765957446808511,
+        "recall": 0.011926605504587157,
+        "f1": 0.022867194371152155,
+        "tp": 13,
+        "fp": 34,
+        "fn": 1077
+      },
+      "knowledge": {
+        "precision": 0.5863874345549738,
+        "recall": 0.19096334185848252,
+        "f1": 0.2881028938906752,
+        "tp": 224,
+        "fp": 158,
+        "fn": 949
+      }
+    },
+    "boundary_confusion": {
+      "none -> knowledge": 157,
+      "knowledge -> knowledge": 224,
+      "knowledge -> none": 949,
+      "skill -> none": 1076,
+      "skill -> skill": 13,
+      "none -> skill": 34,
+      "skill -> knowledge": 1
+    },
+    "examples": {
+      "false_positive": [
+        {
+          "row": 1,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            5,
+            6
+          ]
+        },
+        {
+          "row": 1,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            7,
+            8
+          ]
+        },
+        {
+          "row": 36,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            8,
+            10
+          ]
+        },
+        {
+          "row": 51,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            3,
+            4
+          ]
+        },
+        {
+          "row": 84,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            6,
+            8
+          ]
+        },
+        {
+          "row": 96,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            5,
+            6
+          ]
+        },
+        {
+          "row": 126,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            5,
+            6
+          ]
+        },
+        {
+          "row": 128,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            12,
+            13
+          ]
+        },
+        {
+          "row": 128,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            20,
+            21
+          ]
+        },
+        {
+          "row": 130,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            7,
+            8
+          ]
+        },
+        {
+          "row": 134,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            16,
+            17
+          ]
+        },
+        {
+          "row": 134,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            21,
+            22
+          ]
+        }
+      ],
+      "false_negative": [
+        {
+          "row": 13,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            1,
+            2
+          ]
+        },
+        {
+          "row": 20,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            1,
+            2
+          ]
+        },
+        {
+          "row": 22,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            23,
+            27
+          ]
+        },
+        {
+          "row": 22,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            19,
+            22
+          ]
+        },
+        {
+          "row": 23,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            16,
+            19
+          ]
+        },
+        {
+          "row": 23,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            4,
+            11
+          ]
+        },
+        {
+          "row": 23,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            22,
+            28
+          ]
+        },
+        {
+          "row": 23,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            33,
+            38
+          ]
+        },
+        {
+          "row": 26,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            5,
+            6
+          ]
+        },
+        {
+          "row": 26,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            20,
+            26
+          ]
+        },
+        {
+          "row": 30,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            2,
+            4
+          ]
+        },
+        {
+          "row": 31,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            5,
+            11
+          ]
+        }
+      ]
+    }
+  },
+  "bert_test": {
+    "micro": {
+      "precision": 0.24073550212164074,
+      "recall": 0.3760494918250111,
+      "f1": 0.29354949982752676,
+      "tp": 851,
+      "fp": 2684,
+      "fn": 1412
+    },
+    "classes": {
+      "skill": {
+        "precision": 0.14189886480908154,
+        "recall": 0.25229357798165136,
+        "f1": 0.18163804491413474,
+        "tp": 275,
+        "fp": 1663,
+        "fn": 815
+      },
+      "knowledge": {
+        "precision": 0.3606762680025047,
+        "recall": 0.49104859335038364,
+        "f1": 0.41588447653429605,
+        "tp": 576,
+        "fp": 1021,
+        "fn": 597
+      }
+    },
+    "boundary_confusion": {
+      "none -> knowledge": 972,
+      "knowledge -> knowledge": 569,
+      "none -> skill": 1619,
+      "skill -> none": 792,
+      "knowledge -> none": 584,
+      "skill -> skill": 273,
+      "skill -> knowledge": 23,
+      "none -> knowledge+skill": 24,
+      "knowledge -> skill": 13,
+      "skill -> knowledge+skill": 2,
+      "knowledge -> knowledge+skill": 7
+    },
+    "examples": {
+      "false_positive": [
+        {
+          "row": 1,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            5,
+            6
+          ]
+        },
+        {
+          "row": 1,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            7,
+            8
+          ]
+        },
+        {
+          "row": 22,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            17,
+            19
+          ]
+        },
+        {
+          "row": 22,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            19,
+            27
+          ]
+        },
+        {
+          "row": 23,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            6,
+            7
+          ]
+        },
+        {
+          "row": 23,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            36,
+            38
+          ]
+        },
+        {
+          "row": 24,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            5,
+            6
+          ]
+        },
+        {
+          "row": 24,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            8,
+            13
+          ]
+        },
+        {
+          "row": 25,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            1,
+            4
+          ]
+        },
+        {
+          "row": 25,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            4,
+            8
+          ]
+        },
+        {
+          "row": 25,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            10,
+            11
+          ]
+        },
+        {
+          "row": 25,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            13,
+            16
+          ]
+        }
+      ],
+      "false_negative": [
+        {
+          "row": 22,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            23,
+            27
+          ]
+        },
+        {
+          "row": 22,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            19,
+            22
+          ]
+        },
+        {
+          "row": 23,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            4,
+            11
+          ]
+        },
+        {
+          "row": 23,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            22,
+            28
+          ]
+        },
+        {
+          "row": 23,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            33,
+            38
+          ]
+        },
+        {
+          "row": 31,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            5,
+            11
+          ]
+        },
+        {
+          "row": 32,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            4,
+            5
+          ]
+        },
+        {
+          "row": 32,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            6,
+            7
+          ]
+        },
+        {
+          "row": 33,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            5,
+            7
+          ]
+        },
+        {
+          "row": 35,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            4,
+            9
+          ]
+        },
+        {
+          "row": 35,
+          "source": "tech",
+          "label": "skill",
+          "token_span": [
+            10,
+            13
+          ]
+        },
+        {
+          "row": 37,
+          "source": "tech",
+          "label": "knowledge",
+          "token_span": [
+            8,
+            10
+          ]
+        }
+      ]
+    }
+  },
+  "india_test": {
+    "status": "unavailable",
+    "reason": "permissioned annotated corpus not supplied"
+  }
+}

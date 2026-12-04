@@ -2,13 +2,14 @@
 
 ## 4 December 2026
 
-**Current milestone** — Phase 2 English benchmark and skill extraction implementation underway. India-specific acceptance remains open pending a permissioned annotated corpus. Phase 3 has not started.
+**Current milestone** — Phase 2 English benchmark, API and taxonomy pilot verified. India-specific acceptance remains open pending a permissioned annotated corpus. Phase 3 has not started.
 
 ## Phase 2 implementation
 
 - Phase 2 uses the Phase 1 validated Parquet release and the pinned SkillSpan source files. Phase 1 title metadata supports sampling, and its posting records lack full descriptions.
 - A separate Label Studio workflow supports permissioned India IT descriptions with a duplicate-group split and adjudicated holdout. [Annotation protocol](docs/PHASE2_ANNOTATION.md)
 - A compact two-head BERT and dictionary baseline share an exact-span benchmark. The [runbook](docs/PHASE2_RUNBOOK.md) covers preprocessing, local training and the versioned ESCO index.
+- Held-out SkillSpan F1 is 0.294 for BERT and 0.176 for the dictionary. The 0.70 BERT target remains unmet. FastAPI loaded the real checkpoint and index in tests. GitHub and DagsHub carry the code and aggregate evidence. [Phase 2 report](docs/PHASE2_REPORT.md)
 
 ## Phase 1 implementation
 
@@ -28,6 +29,6 @@
 
 ## Next phase prerequisites
 
-1. Review the Phase 1 acceptance evidence and source permissions.
-2. Resolve SkillSpan upstream notices and label/overlap handling. Acquire the full English ESCO release and permissioned India IT text for annotation and evaluation.
-3. Continue sourcing longer, comparable posting history and approved government education and labour tables for downstream phases. [Source research](DATA_SOURCE_RESEARCH.md)
+1. Obtain permissioned full India IT job descriptions and completed, adjudicated human labels. Review split overlap before scoring the untouched test set.
+2. Review the English benchmark performance and the limited ESCO relationship and retrieval scope before Phase 2 acceptance.
+3. Confirm longer, comparable posting history and official table access before starting downstream forecasting or supply work. [Source research](DATA_SOURCE_RESEARCH.md)

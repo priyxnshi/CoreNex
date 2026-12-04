@@ -23,7 +23,7 @@ COMMON = {"access", "application", "assemble", "business", "communication", "com
           "analysis", "design", "develop", "development", "tools", "skills", "technology"}
 
 
-def category(phrase, label, document_kind):
+def category(phrase, label):
     term = phrase.casefold()
     if term in CASE_SENSITIVE and phrase not in {"Go", "R", "C", "Git", "REST", "SQL", "AWS"}:
         return "hard_skill" if label == "knowledge" else "competency"
