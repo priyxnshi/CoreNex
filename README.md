@@ -1,0 +1,17 @@
+# CoreNex
+
+**AI-Enabled Labour Market Intelligence and Skill Demand-Supply Forecasting Engine**
+
+CoreNex starts with information technology and software roles in India. It will turn permitted job-market and education evidence into skill trends, demand forecasts, supply estimates, and explainable recommendations for learners, institutions, and policy users. The project supports experiential learning for SDG 9, Target 9.5.
+
+## Project documentation
+
+- [Project architecture](PROJECT_ARCHITECTURE.md) covers system boundaries, data contracts, and technical choices.
+- [Implementation plan](docs/IMPLEMENTATION_PLAN.md) covers the proposed repository layout, execution order, and phase acceptance criteria.
+- [Dataset catalogue](DATASET_CATALOG.md) records the source investigation and intended uses.
+- [Data licences](DATA_LICENSES.md) records permissions and storage decisions.
+- [Project status](PROJECT_STATUS.md) records the baseline inspection and decisions required for Phase 1.
+- [Phase 1 setup and reproduction](PIPELINE_DOCUMENTATION.md) covers the Windows environment, Prefect, PostgreSQL, DVC and DagsHub configuration.
+- [Phase 1 source research](DATA_SOURCE_RESEARCH.md) and [data dictionary](DATA_DICTIONARY.md) describe the acquired releases and schemas.
+
+This checkout contains a historical Streamlit prototype, weekly demand artifacts, and an earlier [UI completion report](docs/PHASE3_COMPLETION_REPORT.md). The current five-phase roadmap starts after the architecture, source strategy, and repository layout have been reviewed.

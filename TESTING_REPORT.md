@@ -1,0 +1,25 @@
+# CoreNex Phase 1 test report
+
+**Environment** — Windows, Python 3.13.9, PostgreSQL 18.6, pandas 3.1.2, PyArrow 26.0.1, Prefect 3.9.6, DVC 3.67.1. PostgreSQL tests used a dedicated local database and exercised migration, release replay and a rejected invalid update under database constraints.
+
+| Check | Observed result |
+| --- | --- |
+| `python -m pip check` | No broken requirements. |
+| `python -m corenex.ingestion acquire` | Pinned approved raw files and manifests stored. Replays verify hashes and reuse snapshots. |
+| `dvc repro` and `dvc status` | Phase 1 build ran, generated its lock and reported data and pipelines up to date. |
+| `python -m pytest -q` | 17 passed, including fixture acquisition, formats, posting cleanup and deduplication, validation failure, prior release preservation, real release checksum and PostgreSQL replay. |
+| `dvc push -r phase1-smoke` | 19 objects transferred to the disposable local DVC remote. |
+| `python -m corenex.ingestion benchmark` | Downloaded and verified three pinned files. The quality check exited 1 for an orphan skill `I` tag in the test split. The report also records duplicate token sequence and source-index overlap across splits. |
+| DagsHub Git and tracking endpoint checks | Git read requested credentials. The anonymous repository API returned HTTP 403. The anonymous tracking probe returned HTTP 404. Authenticated access, visibility, DVC transfer and tracking remain unverified. |
+
+### Data-quality results
+
+| Asset | Observations |
+| --- | --- |
+| Lynceus | 234,605 raw records, 5,962 with explicit India evidence, and 811 in both India and indicative IT scope. Removed 25 exact duplicates, leaving 786. Flagged 10 near-duplicate pairs. 16 selected records have no posting date, 152 have an unresolved city, and none of the scoped records had invalid nonblank dates. Valid selected dates run from 24 August 2021 to 4 October 2026 within a single open-listing snapshot. |
+| Jobspiq | 76 skill rows and 27 salary rows at 1 December 2026. All passed required-field, grain, range, window and uniqueness checks. |
+| O*NET | 31,821 linked software examples and occupations from 31.0 passed code, flag and uniqueness checks. |
+| ESCO | One v1.2.0 occupation response. 24 essential and 84 optional skill links, and 13 alternate English occupation labels retained. |
+| SkillSpan | 4,800 train, 3,174 validation and 3,569 test rows. Unique identical token sequences across pairs were 151 train/validation, 174 train/test and 159 validation/test. Reused source-index keys do not establish whether the underlying posting was shared. |
+
+The [phase checklist](docs/PHASE1_CHECKLIST.md) captures intended steps. [Pipeline documentation](PIPELINE_DOCUMENTATION.md) includes the reproducible commands and credential configuration. [Known limitations](KNOWN_LIMITATIONS.md) records remaining evidence gaps.

@@ -1,0 +1,84 @@
+[pipeline]
+version = "1.0.0"
+
+[[assets]]
+id = "jobspiq_skills"
+source = "Jobspiq"
+origin = "https://jobspiq.in/data"
+version = "2026-12-01@4935575c715ce0da61baaec11a23d487eecb35e2"
+url = "https://raw.githubusercontent.com/jobspiq/jobspiq-public/4935575c715ce0da61baaec11a23d487eecb35e2/data/2026-12-01/skills-demand-india.csv"
+format = "csv"
+licence = "CC-BY-4.0"
+decision = "approved"
+
+[[assets]]
+id = "jobspiq_salaries"
+source = "Jobspiq"
+origin = "https://jobspiq.in/data"
+version = "2026-12-01@4935575c715ce0da61baaec11a23d487eecb35e2"
+url = "https://raw.githubusercontent.com/jobspiq/jobspiq-public/4935575c715ce0da61baaec11a23d487eecb35e2/data/2026-12-01/tech-salaries-stated-india.csv"
+format = "csv"
+licence = "CC-BY-4.0"
+decision = "approved"
+
+[[assets]]
+id = "lynceus_jobs"
+snapshot_date = "2026-10-05"
+source = "Lynceus Open Job Index"
+origin = "https://huggingface.co/datasets/Lynceus/jobs"
+version = "16df9676aeb071a4cbfccd58a91ddabee857e029"
+url = "https://huggingface.co/datasets/Lynceus/jobs/resolve/16df9676aeb071a4cbfccd58a91ddabee857e029/jobs.csv"
+format = "csv"
+licence = "CC-BY-4.0 (metadata compilation)"
+decision = "approved"
+
+[[assets]]
+id = "skillspan_train"
+source = "SkillSpan"
+origin = "https://huggingface.co/datasets/jjzha/skillspan"
+version = "33062e6bd0e03a5e01ae299ce0518f4613ef4298"
+url = "https://huggingface.co/datasets/jjzha/skillspan/resolve/33062e6bd0e03a5e01ae299ce0518f4613ef4298/train.json"
+format = "jsonl"
+licence = "CC-BY-4.0"
+decision = "benchmark_local"
+
+[[assets]]
+id = "skillspan_validation"
+source = "SkillSpan"
+origin = "https://huggingface.co/datasets/jjzha/skillspan"
+version = "33062e6bd0e03a5e01ae299ce0518f4613ef4298"
+url = "https://huggingface.co/datasets/jjzha/skillspan/resolve/33062e6bd0e03a5e01ae299ce0518f4613ef4298/dev.json"
+format = "jsonl"
+licence = "CC-BY-4.0"
+decision = "benchmark_local"
+
+[[assets]]
+id = "skillspan_test"
+source = "SkillSpan"
+origin = "https://huggingface.co/datasets/jjzha/skillspan"
+version = "33062e6bd0e03a5e01ae299ce0518f4613ef4298"
+url = "https://huggingface.co/datasets/jjzha/skillspan/resolve/33062e6bd0e03a5e01ae299ce0518f4613ef4298/test.json"
+format = "jsonl"
+licence = "CC-BY-4.0"
+decision = "benchmark_local"
+
+[[assets]]
+id = "onet_software"
+source = "O*NET"
+origin = "https://www.onetcenter.org/database.html"
+version = "31.0"
+url = "https://www.onetcenter.org/dl_files/database/db_31_0_csv/software_skills.csv"
+format = "csv"
+licence = "CC-BY-4.0"
+decision = "approved"
+
+[[assets]]
+id = "esco_software_developer"
+source = "European Commission ESCO"
+origin = "https://esco.ec.europa.eu/en/use-esco/use-esco-services-api/esco-web-service-api"
+version = "v1.2.0"
+url = "https://ec.europa.eu/esco/api/resource/occupation?uri=http%3A%2F%2Fdata.europa.eu%2Fesco%2Foccupation%2Ff2b15a0e-e65a-438a-affb-29b9d50b77d1&language=en&selectedVersion=v1.2.0"
+concept_uri = "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1"
+format = "json_object"
+licence = "EU reuse decision 2011/833/EU"
+decision = "approved"

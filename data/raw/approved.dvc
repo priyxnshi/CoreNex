@@ -1,0 +1,6 @@
+outs:
+- md5: 3e7169862813bfed7a3ebd3b278e5805.dir
+  size: 24192581
+  nfiles: 10
+  hash: md5
+  path: approved

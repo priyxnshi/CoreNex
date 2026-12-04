@@ -1,0 +1,34 @@
+schema: '2.0'
+stages:
+  phase1_prepare:
+    cmd: python -m corenex.ingestion build
+    deps:
+    - path: config/phase1.toml
+      hash: md5
+      md5: c94a54fa13fbe1daadf79e5123eba8b8
+      size: 3021
+    - path: corenex/ingestion
+      hash: md5
+      md5: 2ef30a703e6d1de5298e148f80516e3b.dir
+      size: 114812
+      nfiles: 25
+    - path: data/raw/approved
+      hash: md5
+      md5: 3e7169862813bfed7a3ebd3b278e5805.dir
+      size: 24192581
+      nfiles: 10
+    - path: requirements-phase1.txt
+      hash: md5
+      md5: 698ab28b36623a6c074e2f18427db374
+      size: 3606
+    outs:
+    - path: data/interim
+      hash: md5
+      md5: b08bd0648707aaf24e3edb29ffe5254f.dir
+      size: 5973641
+      nfiles: 5
+    - path: data/processed
+      hash: md5
+      md5: 4137b2a0ec5f1aefb59939ad5f7c3ffc.dir
+      size: 1104905
+      nfiles: 7

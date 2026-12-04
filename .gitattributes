@@ -1,0 +1,5 @@
+# Keep DVC dependency hashes and SQL migration checksums stable across checkouts.
+/config/phase1.toml text eol=lf
+/requirements-phase1.txt text eol=lf
+/corenex/ingestion/*.py text eol=lf
+/migrations/*.sql text eol=lf

@@ -1,0 +1,9 @@
+# Known limitations
+
+- The Lynceus results describe open listings from one global snapshot after a conservative India IT filter. Open-posting dates within the snapshot do not reconstruct a complete historical series. Titles, metadata and exact duplicate removal do not establish unique vacancies across providers or across releases. Near-duplicate candidates remain reviewable.
+- The role filter uses an explicit title pattern. Geographic selection uses the full country name or an India suffix with a corroborating city or state. Global remote-only, ambiguous location and unfamiliar title records can be excluded. City mapping covers a limited set, and title-language estimates are explicitly uncertain.
+- Jobspiq skills and salaries are provider aggregates from rolling windows. They cannot establish calendar-month demand, employment, hires, or individual salary distributions across all employers.
+- The ESCO contribution is one software developer occupation with linked skill labels. Skill descriptions and the full English classification need a separate versioned release. O*NET is a U.S. reference.
+- SkillSpan has an upstream orphan BIO tag and identical token sequences occur across published splits. Provider group IDs are reused across splits, so group integrity requires upstream clarification or a documented alternative before relying on evaluation. The original labels and split membership were retained.
+- Full posting descriptions, approved PLFS/AISHE tables, academic curricula and consented learner inputs are still pending. Their storage contracts are present. The pipeline has neither collected private inputs nor populated supply data.
+- The historical tracked prototype demand and forecasts require an independent lineage and redistribution review. DagsHub credentials, repository visibility and authenticated transfer verification remain open.

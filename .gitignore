@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+.venv-phase1/
 venv/
 env/
 .python_env/
@@ -29,6 +30,18 @@ data_jobs.csv
 
 # Preserve validation artifacts locally
 phase2_validation/
+
+# Phase 1 local state and restricted inputs
+/data/interim/
+/data/external/
+/data/features/
+/data/processed/
+/data/input/
+/data/raw/benchmark/
+/data/restricted/
+/data/reports/
+/.prefect/
+/mlruns/
 
 # Large model files
 *.pkl

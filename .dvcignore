@@ -1,0 +1,6 @@
+# These directories are outside the approved DVC dataset.
+/data/input/
+/data/raw/benchmark/
+/data/restricted/
+/data/features/
+/data/external/

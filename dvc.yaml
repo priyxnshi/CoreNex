@@ -1,0 +1,12 @@
+stages:
+  phase1_prepare:
+    cmd: python -m corenex.ingestion build
+    deps:
+      - config/phase1.toml
+      - corenex/ingestion
+      - data/raw/approved
+      - requirements-phase1.txt
+    outs:
+      - data/processed
+      - data/interim:
+          cache: false

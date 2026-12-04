@@ -1,0 +1,10 @@
+pandas
+pyarrow
+openpyxl
+psycopg[binary]
+pytest
+prefect
+dvc[s3]
+requests
+lingua-language-detector
+mlflow-skinny
