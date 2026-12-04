@@ -6,6 +6,16 @@ CoreNex starts with information technology and software roles in India. It will 
 
 The primary application is the Phase 5 workspace at `streamlit_app.py`, backed by the versioned FastAPI gateway and PostgreSQL. Start with the [deployment guide](docs/DEPLOYMENT_PHASE5.md) or [user guide](docs/USER_GUIDE_PHASE5.md). The [release report](docs/PHASE5_REPORT.md) documents implementation, evaluation and current evidence gates.
 
+## Phase guides
+
+| Phase | Detailed README |
+| --- | --- |
+| 1 | [Data foundation](docs/phase-1/README.md) |
+| 2 | [Skill extraction and taxonomy linking](docs/phase-2/README.md) |
+| 3 | [Monthly skill-demand forecasting](docs/phase-3/README.md) |
+| 4 | [Skill supply, gaps and recommendations](docs/phase-4/README.md) |
+| 5 | [Integrated application and deployment](docs/phase-5/README.md) |
+
 ## Project documentation
 
 - [Project architecture](PROJECT_ARCHITECTURE.md) covers system boundaries, data contracts, and technical choices.
