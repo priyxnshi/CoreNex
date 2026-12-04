@@ -1,0 +1,12 @@
+.git
+.venv*
+.pytest_cache
+.prefect
+.deploy-secrets
+.env*
+.streamlit/secrets.toml
+data
+**/__pycache__
+*.pyc
+**/*.safetensors
+**/*.pt

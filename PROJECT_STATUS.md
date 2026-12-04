@@ -2,6 +2,8 @@
 
 ## 5 December 2026
 
+**Phase 5 release candidate** — The integrated workspace, role controls, PostgreSQL deployment path, monitoring and synthetic demonstration are implemented. Real market forecasting, supply validation and faculty/user acceptance remain open. [Phase 5 report](docs/PHASE5_REPORT.md)
+
 **Current milestone** — Phase 4 implementation and curriculum pilot. The IISc outline documents C++ exposure in one historical course. No comparable assessed entrant supply or Phase 3 market forecasts were available for a real SGI. Faculty agreement and user rating remain unmeasured. [Phase 4 report](docs/PHASE4_REPORT.md)
 
 ## 4 December 2026

@@ -62,3 +62,6 @@ $env:PYTHONIOENCODING = 'utf-8'
 ```
 
 Run `track` from the committed revision after `& .\scripts\phase1.ps1 Data`. It logs row counts and source, Git and DVC references. Verify retrieval in a fresh clone with `& .\.venv-phase1\Scripts\dvc.exe pull -r dagshub`, then run the Data, Database and Verify actions. Audit the branch ancestry and prototype artifacts before pushing Git history to DagsHub. [DVC configuration](https://dagshub.com/docs/integration_guide/dvc/), [MLflow authentication](https://dagshub.com/docs/feature_guide/experiment_tracking/)
+# Phase 5 release orchestration
+
+Use the pinned Phase 1 DVC stage for acquired/validated warehouse data, Phase 2 for benchmark, extraction and taxonomy review, Phase 3 for approved monthly features and evaluation, and Phase 4 for aligned supply and gap releases. The migration command integrates the latest pinned warehouse into the deployed PostgreSQL instance. Keep rights-gated training inputs in the documented local stores. The release auditor records only public evidence and versions. [Production lifecycle and operational commands](docs/DEPLOYMENT_PHASE5.md)

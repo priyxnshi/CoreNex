@@ -49,3 +49,21 @@ Run `corenex.supply.service:app` as described in the [Phase 4 runbook](docs/PHAS
 | `/v1/policy/regions` | Region-scoped training investment signals. |
 
 The market endpoints take `geography`, `occupation`, `month` (first of the calendar month), `horizon` (3, 6 or 12), `taxonomy`, and `crosswalk`. Lists take an optional `limit` up to 100. Responses carry status, reason, release version, generation timestamp and result items. Insufficient evidence returns HTTP 200 with a reason, while invalid months and horizons return HTTP 422. The aggregate release includes evidence references and the versions used to produce each estimate. [Comparison methodology](docs/PHASE4_REPORT.md)
+# Phase 5 gateway
+
+The integrated backend provides `/health/live` and `/health/ready`. Sign in with `POST /v1/session` (`username`, `password`) and pass the opaque session as `Authorization: Bearer <token>`. Use `GET /v1/me` and `DELETE /v1/session` to inspect and end a session. API docs are available in development at `/docs`.
+
+| Routes | Purpose |
+| --- | --- |
+| `GET`, `PUT /v1/profile` | A student's own list of self-reported ESCO skill IDs. |
+| `POST /v1/skills/extract`, `POST /v1/taxonomy/map` | In-memory extraction of approved job or institution syllabus text and versioned phrase mapping. |
+| `GET /v1/occupations`, `GET /v1/occupations/skills` | Linked ESCO occupation and standardized skill reference. |
+| `GET /v1/demand/history`, `GET /v1/demand/forecast` | Phase 3 history and forecast by skill, geography, occupation and horizon. |
+| `GET /v1/market/readiness`, `/v1/market/snapshots`, `/v1/market/regions` | Evidence gates, provider snapshots and policy-role regional listing coverage. |
+| `GET /v1/analysis/{operation}` | `supply`, `gap`, `shortages`, `surpluses`, `balanced`, `emerging`, `students`, `institutions` and `policy`. Uses the aligned Phase 4 cohort fields and role scopes. |
+| `GET /v1/curriculum` | Reviewed or historical curriculum evidence. Institution accounts are locked to their assigned institution. |
+| `GET /v1/admin/status`, `/v1/admin/audit`, `GET` and `POST /v1/admin/users`, `DELETE /v1/admin/users/{account_id}` | Administrator-only operational metadata, actor/target audit and account management. |
+| `GET /v1/demonstration` | Authenticated synthetic outcomes available only in demonstration mode. |
+| `GET /metrics` | Prometheus scrape with an independently configured monitoring token. |
+
+Use HTTP 401 for invalid sessions, 403 for a denied role, 422 for invalid input, 429 for request throttling and 503 for unavailable infrastructure or unconfigured NLP. Calibrated analytical abstention uses the underlying Phase 3/4 evidence status and is a valid HTTP 200 response. [Local and Compose deployment](docs/DEPLOYMENT_PHASE5.md)

@@ -58,3 +58,15 @@ The [phase checklist](docs/PHASE1_CHECKLIST.md) captures intended steps. [Pipeli
 | Live FastAPI on loopback | The institution endpoint returned historical IISc evidence. Current supply, gap and recommendation endpoints reported insufficient evidence. |
 | DagsHub | Four approved DVC cache objects transferred, covering the three public deliverables and directory entry. MLflow recorded the data and curriculum audit. [Audit run](https://dagshub.com/priyxnshi/CoreNex.mlflow/#/experiments/3/runs/114587150d3e4f5b843071107a6ffb22) |
 | Faculty and user acceptance | No review or trial results were available. [Evaluation protocol](docs/PHASE4_REPORT.md) |
+
+## Phase 5 checks
+
+| Check | Result |
+| --- | --- |
+| Phase 1 ingestion | 16 unit checks passed. The disposable PostgreSQL warehouse load used the real published Phase 1 DVC release. |
+| Phase 2, Phase 4 and Phase 5 combined | 39 tests passed in Windows, including the real NLP model and linked index, SGI fixtures, integrated PostgreSQL roles/sessions, chart dispatch, and drift separation. |
+| Phase 3 | 15 tests passed with Prophet and XGBoost. The optional LSTM fixture is verified separately in the CPU PyTorch environment. |
+| Running Streamlit | Verified sign-in to student, institution, policy and admin views through the Streamlit agent API. Also verified the labelled synthetic scenario. |
+| Integrated NLP | The CPU BERT checkpoint returned five spans for the Phase 2 smoke description. Python and SQL mapped in the subsequent authenticated API call. |
+| Small concurrent API check | 16 authenticated regional queries succeeded with four concurrent callers. On this workstation median latency was approximately 160 ms and maximum latency 187 ms. |
+| Docker and cloud | Docker Engine was unavailable on the Windows verification host. The repository supplies a Compose deployment and GitHub workflows. Public service deployment and infrastructure load testing remain open. |

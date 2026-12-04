@@ -21,3 +21,6 @@ Every processed table includes `source_asset`, `source_version` and `source_sha2
 - `restricted.learner_profile` is an unpopulated pseudonymous intake contract. It excludes direct identifiers, names and contacts, has a retention field, and is outside the pipeline. `PUBLIC` has no permissions on the schema or its table.
 
 Schema changes are versioned in the [SQL migrations](migrations). Never edit an already-applied migration. The migration ledger checks file content. Keep salary, month, taxonomy and official survey metadata at their original measurement grain.
+# Phase 5 operational data
+
+`access.account` stores authenticated account identity, role, institution scope, active state and a password hash. `access.session` stores only token digests and expiration. `access.profile` stores per-student standardized skill IDs. `access.audit` stores account creation and disable events with actor, target and timestamp. Warehouse coverage endpoints expose approved release metadata and regional counts.

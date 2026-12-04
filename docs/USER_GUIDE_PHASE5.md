@@ -1,0 +1,10 @@
+# CoreNex user guide
+
+Use your assigned account on the local or institution-hosted workspace. The sidebar shows your role's dashboard, data and provenance, and the demonstration sandbox when enabled. Sign out to revoke the session. The example local endpoint is [localhost port 8501](http://localhost:8501).
+
+- **Students** can save standardized ESCO IDs to a self-reported profile, extract and map skills from approved job-description text, and compare the profile with the linked reference occupation. Select a cohort, month and forecast horizon to request forecasts, emerging skills and learning priorities. A recommendation includes the measured gap, confidence, evidence, rationale and pathway when the catalogue supports one.
+- **Institutions** select the academic year for their assigned institution, inspect documented skill coverage, analyze permitted syllabus text, and download coverage evidence or an eligible gap report. The IISc 2016–17 pilot shows what one archived course documented. A market comparison needs a complete reviewed curriculum for the matched occupation and period.
+- **Policymakers** can view observed posting inventory coverage, select geography and occupation, and query forecasts, supply, SGI, emerging skills and shortage/surplus lists. A source inventory reflects available records. Policy recommendations require an aligned regional evidence release.
+- **Administrators** can inspect the warehouse manifest, data quality and freshness, benchmark metrics, active model, CPU/memory/disk summaries, request counts and administrative audit. Create individually assigned accounts, scope institutions, and disable accounts to revoke sessions.
+
+Empty results mean the selected evidence has not met the data gate. A documented zero is distinct from unavailable evidence. Synthetic demonstration charts and outcomes are labelled and remain in a separate workspace view. Do not paste private resumes, contact information or unapproved documents into the text analysis form.

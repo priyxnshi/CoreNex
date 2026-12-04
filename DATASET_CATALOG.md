@@ -1,5 +1,7 @@
 # Dataset catalogue
 
+Phase 5 serves only warehouse-authorized aggregates, approved Jobspiq snapshots and published curriculum coverage unless a separately approved model release is configured. The synthetic demonstration uses a labelled in-code scenario. [Phase 5 evidence catalogue](docs/PHASE5_REPORT.md)
+
 **Review date** — 4 December 2026. The pinned Phase 1 inputs listed in the [source registry](config/phase1.toml) were acquired on 4 December 2026. Counts and coverage below are scoped to the release or preview indicated. Run the pipeline to obtain exact source timestamps, checksums and profiling in `data/processed/release.json` and `data/processed/quality.json`. The local benchmark report is `data/reports/skillspan.json`. A zero null count does not establish label or coverage quality.
 
 | Source and provider | Verified contents, coverage and intended use | Profiling and decision |

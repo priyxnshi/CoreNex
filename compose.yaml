@@ -1,0 +1,103 @@
+name: corenex
+x-backend: &backend
+  image: ${CORENEX_API_IMAGE:-corenex-api:local}
+  build:
+    context: .
+    dockerfile: deploy/Dockerfile.api
+    args:
+      WITH_NLP: ${CORENEX_ENABLE_NLP:-false}
+  volumes:
+    - ./data/processed:/srv/data/processed:ro
+    - ./data/phase3-public:/srv/data/phase3-public:ro
+    - ./data/phase4-public:/srv/data/phase4-public:ro
+services:
+  database:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: corenex_owner
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres-password
+      POSTGRES_DB: corenex
+    volumes:
+      - postgres-store:/var/lib/postgresql
+    secrets: [postgres-password]
+    healthcheck:
+      test: [CMD, pg_isready, -U, corenex_owner, -d, corenex]
+      interval: 5s
+      retries: 30
+  migrate:
+    <<: *backend
+    command: [python, -m, corenex.platform.ops, migrate, --load-warehouse]
+    environment:
+      CORENEX_OWNER_DSN_FILE: /run/secrets/owner-dsn
+      CORENEX_DB_APP_PASSWORD_FILE: /run/secrets/runtime-password
+    secrets: [owner-dsn, runtime-password]
+    depends_on:
+      database:
+        condition: service_healthy
+  backend:
+    <<: *backend
+    volumes:
+      - ./data/processed:/srv/data/processed:ro
+      - ./data/phase3-public:/srv/data/phase3-public:ro
+      - ./data/phase4-public:/srv/data/phase4-public:ro
+      - ${CORENEX_ARTIFACT_DIR:-./data/phase5-local/artifacts}:/srv/artifacts:ro
+    environment:
+      CORENEX_MODE: ${CORENEX_MODE:-development}
+      CORENEX_APP_DSN_FILE: /run/secrets/runtime-dsn
+      CORENEX_METRICS_TOKEN_FILE: /run/secrets/metrics-token
+      CORENEX_ENABLE_NLP: ${CORENEX_NLP_RUNTIME:-0}
+      CORENEX_EXTRACTOR: ${CORENEX_EXTRACTOR:-dictionary}
+      CORENEX_TAXONOMY: /srv/artifacts/taxonomy
+      CORENEX_BERT_PATH: /srv/artifacts/bert
+      CORENEX_SENTENCE_MODEL: ${CORENEX_SENTENCE_MODEL:-}
+      CORENEX_APPROVAL_MANIFEST: /srv/artifacts/approval.json
+      CORENEX_FORECAST_RELEASE: ${CORENEX_FORECAST_RELEASE:-}
+      CORENEX_GAP_RELEASE: ${CORENEX_GAP_RELEASE:-}
+      CORENEX_CURRICULUM_CATALOG: ${CORENEX_CURRICULUM_CATALOG:-}
+    secrets: [runtime-dsn, metrics-token]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8050/health/ready', timeout=3)"]
+      interval: 10s
+      retries: 12
+  frontend:
+    image: ${CORENEX_UI_IMAGE:-corenex-ui:local}
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.ui
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      CORENEX_BACKEND_URL: http://backend:8050
+      CORENEX_MODE: ${CORENEX_MODE:-development}
+    ports: ["127.0.0.1:${CORENEX_UI_PORT:-8501}:8501"]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health', timeout=3)"]
+      interval: 10s
+      retries: 12
+  prometheus:
+    image: prom/prometheus:v3.8.1
+    profiles: [monitoring]
+    volumes:
+      - ./deploy/prometheus.yaml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-store:/prometheus
+    secrets: [metrics-token]
+    ports: ["127.0.0.1:9090:9090"]
+    depends_on: [backend]
+secrets:
+  postgres-password:
+    file: ./.deploy-secrets/postgres-password
+  owner-dsn:
+    file: ./.deploy-secrets/owner-dsn
+  runtime-password:
+    file: ./.deploy-secrets/runtime-password
+  runtime-dsn:
+    file: ./.deploy-secrets/runtime-dsn
+  metrics-token:
+    file: ./.deploy-secrets/metrics-token
+volumes:
+  postgres-store:
+  prometheus-store:

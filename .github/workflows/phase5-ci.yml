@@ -1,0 +1,60 @@
+name: CoreNex verification
+on:
+  push:
+    branches: [main, codex/phase-5-integrated-application]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: corenex
+        ports: [5432:5432]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements-phase5.txt -r requirements-phase3.txt ruff==0.17.6
+      - run: ruff check corenex/platform deploy/generate_secrets.py streamlit_app.py tests/test_phase5.py
+      - run: ruff format --check corenex/platform deploy/generate_secrets.py streamlit_app.py tests/test_phase5.py
+      - name: Start disposable integration schema
+        shell: bash
+        run: |
+          password="$(python -c 'import secrets; print(secrets.token_urlsafe(30))')"
+          echo "::add-mask::$password"
+          export CORENEX_OWNER_DSN='postgresql://postgres@127.0.0.1:5432/corenex'
+          export CORENEX_DB_APP_PASSWORD="$password"
+          python -m corenex.platform.ops migrate
+          echo "CORENEX_TEST_DSN=postgresql://corenex_runtime:$password@127.0.0.1:5432/corenex" >> "$GITHUB_ENV"
+      - run: python -m pip check
+      - run: python -m pytest -q tests/test_phase2.py tests/test_phase3.py tests/test_phase4.py tests/test_phase5.py
+  containers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config --quiet
+      - run: docker build -f deploy/Dockerfile.api -t corenex-api:ci .
+      - run: docker build -f deploy/Dockerfile.ui -t corenex-ui:ci .
+  dependency-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install pip-audit
+      - run: pip-audit -r requirements-phase5-api.txt
+      - run: pip-audit -r requirements-phase5-ui.txt
+      - name: Check tracked changes for private outputs and obvious credentials
+        shell: bash
+        run: |
+          ! git ls-files | grep -E '^(data/phase[2345]-local/|\.deploy-secrets/|\.env\.phase5$|\.streamlit/secrets\.toml$)'
+          ! git grep -n -I -E 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|ghp_[A-Za-z0-9]{36,}|AKIA[A-Z0-9]{16}' -- corenex/platform deploy .github

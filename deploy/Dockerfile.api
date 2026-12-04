@@ -1,0 +1,15 @@
+FROM python:3.13-slim
+WORKDIR /srv
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+ARG WITH_NLP=false
+COPY requirements-phase5-api.txt requirements-phase4.txt requirements-phase2.txt ./
+RUN pip install --no-cache-dir -r requirements-phase5-api.txt && \
+    if [ "$WITH_NLP" = true ]; then pip install --no-cache-dir -r requirements-phase4.txt; fi
+COPY corenex corenex
+COPY config config
+COPY migrations migrations
+COPY reports/phase2 reports/phase2
+RUN useradd --create-home --uid 10001 corenex
+USER corenex
+EXPOSE 8050
+CMD ["python", "-m", "uvicorn", "corenex.platform.api:app", "--host", "0.0.0.0", "--port", "8050", "--no-access-log"]

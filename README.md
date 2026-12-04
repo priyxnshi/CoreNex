@@ -4,6 +4,8 @@
 
 CoreNex starts with information technology and software roles in India. It will turn permitted job-market and education evidence into skill trends, demand forecasts, supply estimates, and explainable recommendations for learners, institutions, and policy users. The project supports experiential learning for SDG 9, Target 9.5.
 
+The primary application is the Phase 5 workspace at `streamlit_app.py`, backed by the versioned FastAPI gateway and PostgreSQL. Start with the [deployment guide](docs/DEPLOYMENT_PHASE5.md) or [user guide](docs/USER_GUIDE_PHASE5.md). The [release report](docs/PHASE5_REPORT.md) documents implementation, evaluation and current evidence gates.
+
 ## Project documentation
 
 - [Project architecture](PROJECT_ARCHITECTURE.md) covers system boundaries, data contracts, and technical choices.

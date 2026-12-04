@@ -21,3 +21,6 @@ The six-epoch CPU run selected epoch six by validation F1. On 3,568 held-out Ski
 India posting evaluation and adaptation, handoff of raw benchmark data, and public distribution of trained weights remain separately governed. Keep learner data out of the public artifact path. [Annotation protocol](docs/PHASE2_ANNOTATION.md), [Licence record](DATA_LICENSES.md)
 
 The API applies validation-selected confidence thresholds to the checksum-matching checkpoint. In a follow-up on the previous English test split, precision increased to 0.333 and recall fell to 0.319. F1 rose to 0.326. These confidence scores remain uncalibrated. [Follow-up results](reports/phase2/skillspan-confidence-followup.json)
+# Phase 5 serving integration
+
+The integrated API can load a rights-approved Phase 2 dictionary or BERT checkpoint and fixed ESCO linker. Production requires an independently approved fingerprint for configured models, the embedding snapshot, taxonomy, forecast and gap artifacts. Live Indian market forecasts remain gated. See the deployment guide for approval, immutable rollout and retirement. [Deployment guide](docs/DEPLOYMENT_PHASE5.md)

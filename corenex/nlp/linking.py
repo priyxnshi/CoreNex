@@ -1,6 +1,7 @@
 """Normalize label embeddings, search with FAISS, and abstain on weak evidence."""
 
 import json
+import os
 import re
 import threading
 from collections import defaultdict
@@ -22,6 +23,10 @@ def key(phrase):
 def embedding_model():
     setup = CONFIG["embedding"]
     torch.set_num_threads(setup["threads"])
+    local = os.getenv("CORENEX_SENTENCE_MODEL")
+    if local:
+        return SentenceTransformer(local, local_files_only=True, device="cpu",
+                                   model_kwargs={"use_safetensors": True})
     return SentenceTransformer(setup["name"], revision=setup["revision"], device="cpu",
                                model_kwargs={"use_safetensors": True})
 

@@ -1,0 +1,13 @@
+FROM python:3.13-slim
+WORKDIR /srv
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+COPY requirements-phase5-ui.txt ./
+RUN pip install --no-cache-dir -r requirements-phase5-ui.txt
+COPY streamlit_app.py ./
+COPY corenex/__init__.py corenex/
+COPY corenex/platform/__init__.py corenex/platform/dashboard*.py corenex/platform/
+COPY .streamlit/config.toml .streamlit/config.toml
+RUN useradd --create-home --uid 10001 corenex
+USER corenex
+EXPOSE 8501
+CMD ["python", "-m", "streamlit", "run", "streamlit_app.py", "--server.address=0.0.0.0", "--server.headless=true", "--browser.gatherUsageStats=false"]

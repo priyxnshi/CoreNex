@@ -1,5 +1,7 @@
 # Project architecture
 
+The Phase 5 deployment integrates the warehouse, NLP, forecasts and supply services behind one authenticated FastAPI gateway, with Streamlit as the primary frontend. [Deployment architecture and data-flow diagrams](docs/PHASE5_REPORT.md)
+
 **Status** — Phase 1 implementation began on 4 December 2026. [Current gate status](PROJECT_STATUS.md)
 
 The first release covers India IT and software-related occupations. Each record carries source, geography, occupation, and methodology identifiers so later regions and industries can be added through source adapters and reference mappings. Use one Python repository and one deployed analytical API. Keep ingestion and training as jobs outside request handling.

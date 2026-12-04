@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.5.0-rc1 · 5 December 2026
+
+- Added the integrated FastAPI gateway and role-specific Streamlit workspace.
+- Added PostgreSQL accounts, sessions, profile isolation and administrative audit.
+- Added a labelled synthetic demonstration, version-gated model loading, deployment recipes, CI and monitoring.
+- Preserved the Phase 2–4 market evidence gates and published an integrated readiness report.
+
 ## Phase 1 data foundation — 4 December 2026
 
 - Added a pinned, source-reviewed registry and immutable acquisition with SHA-256 manifests.

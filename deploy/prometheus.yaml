@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 30s
+scrape_configs:
+  - job_name: corenex
+    metrics_path: /metrics
+    authorization:
+      credentials_file: /run/secrets/metrics-token
+    static_configs:
+      - targets: [backend:8050]

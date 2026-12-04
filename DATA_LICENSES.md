@@ -1,5 +1,7 @@
 # Data licences and access
 
+Phase 5 redistributes DVC pointers and provenance. Public artifacts retain the original Jobspiq and IISc attribution. Restricted checkpoints, source resumes, account records and local environment files remain outside public Git and DVC. [Deployment access controls](docs/DEPLOYMENT_PHASE5.md)
+
 Record the terms and upstream attribution for the exact source revision before acquisition. Track permitted uses independently for internal storage, publication, NLP training, model distribution and derivative aggregates. Keep checksums of the evidence and review dates in the acquisition register.
 
 | Source | Planning disposition |

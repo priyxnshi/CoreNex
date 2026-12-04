@@ -7,6 +7,8 @@
 /data/phase2-local/
 /data/phase3-local/
 /data/phase4-local/
+/data/phase5-local/
+/.deploy-secrets/
 
 # Keep generated Python caches out of source dependency hashes.
 **/__pycache__/

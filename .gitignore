@@ -51,6 +51,11 @@ phase2_validation/
 /data/phase4-local/
 /data/phase4-public/
 /.venv-phase4/
+/.venv-phase5/
+/data/phase5-local/
+/.deploy-secrets/
+/.env.phase5
+/.streamlit/secrets.toml
 /data/raw/phase2-esco/
 /.prefect/
 /mlruns/

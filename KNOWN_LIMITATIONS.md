@@ -7,3 +7,6 @@
 - SkillSpan has an upstream orphan BIO tag and identical token sequences occur across published splits. The publisher confirms split-local posting IDs. The report records exclusions in the working benchmark view. Source labels and split membership are preserved on disk.
 - Full posting descriptions, approved PLFS/AISHE tables, academic curricula and consented learner inputs are still pending. Their storage contracts are present. The pipeline has neither collected private inputs nor populated supply data.
 - The historical tracked prototype demand and forecasts require an independent lineage and redistribution review. The verified DagsHub transfer covered the approved Phase 1 DVC targets.
+# Phase 5 release limits
+
+The integrated interfaces and synthetic demonstration are available. Real market forecasts and comparable SGI are gated by the Phase 3 and Phase 4 data gaps. English NLP is a pilot, and India-specific gold validation, faculty agreement and user ratings remain open. Public cloud deployment, shared rate limiting, external SSO and production acceptance are outside the local release verification. [Phase 5 report](docs/PHASE5_REPORT.md)
