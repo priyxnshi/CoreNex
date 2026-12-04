@@ -1,0 +1,15 @@
+[forecast]
+horizons = [3, 6, 12]
+min_training_months = 24
+selection_origins = 3
+report_origins = 3
+minimum_interval_residuals = 10
+interval_coverage = 0.80
+minimum_positive_months = 6
+pipeline_version = "phase3-monthly-v1"
+
+[jobspiq]
+provider = "Jobspiq"
+revision = "4935575c715ce0da61baaec11a23d487eecb35e2"
+dates = ["2026-10-18", "2026-11-01", "2026-12-01"]
+licence = "CC-BY-4.0"

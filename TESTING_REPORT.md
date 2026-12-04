@@ -39,3 +39,12 @@ The [phase checklist](docs/PHASE1_CHECKLIST.md) captures intended steps. [Pipeli
 | Authenticated DagsHub cache push and fresh pull | 11 cache objects fetched and nine output files materialized. Both pointers reported up to date. |
 | Six-epoch BERT and dictionary | BERT 0.294 and dictionary 0.176 test micro F1 on 3,568 SkillSpan rows. [Exact metrics](reports/phase2/skillspan-evaluation.json) |
 | Phase 2 follow-up | 9 tests passed with the real model and index. The suite rejects a training partition substituted for the sealed holdout. The filtered model reached F1 0.326 on the previously used English test set. [Metrics](reports/phase2/skillspan-confidence-followup.json) |
+
+## Phase 3 checks
+
+| Check | Result |
+| --- | --- |
+| Phase 3 Python 3.13 environment | `pip check` found no broken requirements. `tests/test_phase3.py` passed 15 tests, including Prophet and XGBoost fixture fits and chart generation. The separate LSTM fixture passed in the existing CPU PyTorch environment. |
+| Temporal and aggregation fixtures | Verified release-time filtering, rolling selection and later evaluation at 3, 6 and 12 months, common model origins, cohort denominators, duplicate and missing handling, and sparse or stale history. |
+| Live FastAPI on loopback | The real-data audit reported zero eligible series. Requests at 3, 6 and 12 months returned `insufficient_history`; horizon 4 returned HTTP 422. |
+| DagsHub | DVC transferred nine approved cache objects and reported the forecast evidence pointers in sync. MLflow stored the public data-readiness audit. [Audit run](https://dagshub.com/priyxnshi/CoreNex.mlflow/#/experiments/2/runs/67465e26f4bc423f9b06a72ca0fc91c4) |

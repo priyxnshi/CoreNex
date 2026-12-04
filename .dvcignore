@@ -5,6 +5,7 @@
 /data/features/
 /data/external/
 /data/phase2-local/
+/data/phase3-local/
 
 # Keep generated Python caches out of source dependency hashes.
 **/__pycache__/

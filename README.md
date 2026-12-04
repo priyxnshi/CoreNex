@@ -10,11 +10,12 @@ CoreNex starts with information technology and software roles in India. It will 
 - [Implementation plan](docs/IMPLEMENTATION_PLAN.md) covers the proposed repository layout, execution order, and phase acceptance criteria.
 - [Dataset catalogue](DATASET_CATALOG.md) records the source investigation and intended uses.
 - [Data licences](DATA_LICENSES.md) records permissions and storage decisions.
-- [Project status](PROJECT_STATUS.md) records the baseline inspection and decisions required for Phase 1.
+- [Project status](PROJECT_STATUS.md) records the active milestone and outstanding data requirements.
 - [Phase 1 setup and reproduction](PIPELINE_DOCUMENTATION.md) covers the Windows environment, Prefect, PostgreSQL, DVC and DagsHub configuration.
 - [Phase 1 source research](DATA_SOURCE_RESEARCH.md) and [data dictionary](DATA_DICTIONARY.md) describe the acquired releases and schemas.
 - [Phase 1 report](docs/PHASE1_REPORT.md) records validation, tests and open acceptance gates.
 - [Phase 2 runbook](docs/PHASE2_RUNBOOK.md), [annotation protocol](docs/PHASE2_ANNOTATION.md) and [skill extraction API](API_DOCUMENTATION.md) describe the NLP workflow.
 - [Phase 2 report](docs/PHASE2_REPORT.md) and [model card](MODEL_CARD.md) record measured performance and open acceptance criteria.
+- [Phase 3 report](docs/PHASE3_REPORT.md) and [forecasting runbook](docs/PHASE3_RUNBOOK.md) cover the monthly skill-demand engine, rolling-origin evaluation and data-readiness findings.
 
 This checkout contains a historical Streamlit prototype, weekly demand artifacts, and an earlier [UI completion report](docs/PHASE3_COMPLETION_REPORT.md). The current five-phase roadmap starts after the architecture, source strategy, and repository layout have been reviewed.

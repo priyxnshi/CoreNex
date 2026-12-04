@@ -18,3 +18,17 @@ Each result carries its phrase, fine-grained category, original extraction head,
 Health and extraction responses report the applied `span_thresholds`. The validated SkillSpan checkpoint uses 0.75 for skill spans and 0.65 for knowledge spans. The API selects that filter by checkpoint checksum. Other checkpoints and the dictionary return an empty filter.
 
 Configure `CORENEX_EXTRACTOR=dictionary` explicitly to run without the local BERT checkpoint. Override `CORENEX_TAXONOMY` or `CORENEX_BERT_PATH` for local artifact placement. Unsupported text and malformed payloads receive HTTP 422. Startup checks model and index availability. Request logging records only document kind, input length, mode and result count.
+
+# Phase 3 forecasting API
+
+Start from the repository with the Phase 3 environment and its [runbook](docs/PHASE3_RUNBOOK.md).
+
+```powershell
+& .\.venv-phase3\Scripts\python.exe -m uvicorn corenex.forecasting.service:app --host 127.0.0.1 --port 8011
+Invoke-RestMethod 'http://127.0.0.1:8011/v1/forecasts/readiness'
+Invoke-RestMethod 'http://127.0.0.1:8011/v1/forecasts?skill_id=example&horizon=3&geography=ALL&occupation=ALL'
+```
+
+`GET /v1/forecasts` requires a standardized `skill_id` and a `horizon` of 3, 6 or 12 months. `geography` and `occupation` accept bundle codes and default to `ALL`. Unsupported horizons or malformed inputs return HTTP 422. A cohort with insufficient history returns HTTP 200, `status=insufficient_history`, the reason and known coverage, and an empty future curve.
+
+A configured forecast release can return the observed month and share history, forecast month and share pairs, end-horizon interval and nominal coverage where fitted, model version, evaluation metrics, data coverage, taxonomy and source versions, and timestamp and information cutoff. Shares use fractions between 0 and 1. `GET /v1/forecasts/readiness` reports the checked public evidence and the currently loaded forecast release state.

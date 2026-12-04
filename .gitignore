@@ -4,6 +4,7 @@ __pycache__/
 .venv/
 .venv-phase1/
 .venv-phase2/
+.venv-phase3/
 venv/
 env/
 .python_env/
@@ -44,6 +45,9 @@ phase2_validation/
 /data/phase2-local/
 /data/phase2-taxonomy/
 /data/phase2-esco/
+/data/phase3-public/
+/data/raw/phase3-jobspiq/
+/data/phase3-local/
 /data/raw/phase2-esco/
 /.prefect/
 /mlruns/

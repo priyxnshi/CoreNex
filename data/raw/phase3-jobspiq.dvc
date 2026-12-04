@@ -1,0 +1,6 @@
+outs:
+- md5: 2b40b4b0a406947a42ea50135705270b.dir
+  size: 19232
+  nfiles: 4
+  hash: md5
+  path: phase3-jobspiq

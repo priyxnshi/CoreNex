@@ -2,7 +2,12 @@
 
 ## 4 December 2026
 
-**Current milestone** — Phase 2 English benchmark, API and taxonomy pilot verified. India-specific acceptance remains open pending a permissioned annotated corpus. Phase 3 has not started.
+**Current milestone** — Phase 3 forecasting implementation and data-readiness audit. India-specific Phase 2 model acceptance and genuine Phase 3 market evaluation remain open.
+
+## Phase 3 implementation
+
+- The audited releases contain zero eligible calendar-month skill series. Three public Jobspiq snapshots support descriptive comparisons. The time-series engine and API surface insufficient history for live Indian IT forecasts. [Forecasting report](docs/PHASE3_REPORT.md)
+- Monthly aggregation, cohort coverage, rolling-origin evaluation, three horizon gates, model selection, diagnostic output and the forecasting API are available. [Forecasting runbook](docs/PHASE3_RUNBOOK.md)
 
 ## Phase 2 implementation
 
@@ -32,4 +37,4 @@
 
 1. Obtain permissioned full India IT job descriptions and completed, adjudicated human labels. Review split overlap before scoring the untouched test set.
 2. Review the English benchmark performance and the limited ESCO relationship and retrieval scope before Phase 2 acceptance.
-3. Confirm longer, comparable posting history and official table access before starting downstream forecasting or supply work. [Source research](DATA_SOURCE_RESEARCH.md)
+3. Obtain comparable, rights-approved posting history before fitting or evaluating an Indian IT demand forecast. [Forecasting source review](docs/PHASE3_REPORT.md)

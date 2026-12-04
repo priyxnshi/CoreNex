@@ -1,0 +1,6 @@
+outs:
+- md5: b4cfc1399577e69cb4bc708bfdb77b69.dir
+  size: 4880511
+  nfiles: 3
+  hash: md5
+  path: phase3-public
