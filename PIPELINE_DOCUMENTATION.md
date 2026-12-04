@@ -45,6 +45,7 @@ For interactive sign-in, install the official client separately from the Phase 1
 ```powershell
 & .\.venv-phase1\Scripts\python.exe -m venv .venv-phase1\dagshub-auth
 & .\.venv-phase1\dagshub-auth\Scripts\python.exe -m pip install dagshub==0.7.3
+$env:PYTHONIOENCODING = 'utf-8'
 & .\.venv-phase1\dagshub-auth\Scripts\dagshub.exe login
 & .\.venv-phase1\dagshub-auth\Scripts\python.exe .\scripts\connect-dagshub.py
 ```
@@ -55,6 +56,7 @@ For an environment that already supplies separate DVC and MLflow credentials, us
 
 ```powershell
 $env:MLFLOW_TRACKING_URI = 'https://dagshub.com/priyxnshi/CoreNex.mlflow'
+$env:PYTHONIOENCODING = 'utf-8'
 & .\.venv-phase1\Scripts\dvc.exe push -r dagshub data/raw/approved.dvc phase1_prepare
 & .\.venv-phase1\Scripts\python.exe -m corenex.ingestion track
 ```

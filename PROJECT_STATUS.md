@@ -2,7 +2,7 @@
 
 ## 4 December 2026
 
-**Current milestone** — Phase 1 local foundation implemented. Acceptance remains open for authenticated DagsHub verification and review of the Phase 1 evidence. Phase 2 has not started.
+**Current milestone** — Phase 1 implementation and remote verification are complete. Acceptance is ready for review. Phase 2 has not started.
 
 ## Phase 1 implementation
 
@@ -10,7 +10,7 @@
 - The release is traceable through immutable raw manifests, DVC-tracked inputs and outputs, and transactional PostgreSQL loads. The runbook records the environment, commands and credential setup. [Pipeline documentation](PIPELINE_DOCUMENTATION.md)
 - Prefect completed end to end, and a fresh Git clone retrieved the approved files from a local DVC remote, reproduced the lock and passed all 17 tests. [Phase 1 report](docs/PHASE1_REPORT.md)
 - SkillSpan's original three splits are accessible from pinned files. Label validation flagged one orphan skill tag in test and logged overlap diagnostics. Resolve these checks before treating the splits as benchmark evidence. [Known limitations](KNOWN_LIMITATIONS.md)
-- DagsHub's Git and DVC endpoints are configured for `priyxnshi/CoreNex`. The Git read check required authentication. Repository visibility and authenticated DVC push/pull and remote MLflow remain unverified.
+- GitHub tracks the Phase 1 branch. Authenticated checks confirmed that the DagsHub repository is public and carries the same branch. DagsHub accepted the approved DVC objects and completed remote MLflow tracking. A fresh DagsHub clone pulled the data and reproduced the lock. [Testing report](TESTING_REPORT.md)
 
 ## Repository inspection
 
@@ -22,6 +22,6 @@
 
 ## Next phase prerequisites
 
-1. Review Phase 1 acceptance. Confirm DagsHub visibility and configure contributor credentials outside Git.
+1. Review the Phase 1 acceptance evidence and source permissions.
 2. Resolve SkillSpan upstream notices and label/overlap handling. Acquire the full English ESCO release and permissioned India IT text for annotation and evaluation.
 3. Continue sourcing longer, comparable posting history and approved government education and labour tables for downstream phases. [Source research](DATA_SOURCE_RESEARCH.md)

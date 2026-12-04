@@ -1,6 +1,6 @@
 # CoreNex Phase 1 implementation report
 
-**Date** — 4 December 2026. **Status** — Local implementation delivered. Phase acceptance is open.
+**Date** — 4 December 2026. **Status** — Implementation and DagsHub transfer verified. Phase acceptance is ready for review.
 
 ## Acceptance
 
@@ -12,7 +12,7 @@
 | Labour and education research | PLFS, AISHE, NCS/NCO and NSQF/NQR were reviewed. The registry keeps official tables out of ingestion until exact files and intended uses are cleared. |
 | Traceable cleaning and validation | Immutable input manifests, row reconciliation, Parquet release hashes, automated validation, and quality reports are present. |
 | PostgreSQL and orchestration | Migrations, release load, replay and integrity checks passed. The Prefect workflow completed with database load on all five public assets. |
-| DVC and DagsHub | A fresh clone pulled from a local DVC remote, reproduced the lock and passed all 17 tests. DagsHub is configured. Its authenticated DVC and MLflow transfer gate is open. |
+| DVC and DagsHub | A fresh authenticated DagsHub clone pulled the approved DVC files, reproduced the lock and passed all 17 tests. Remote MLflow recorded a finished data-lineage run. |
 | Test suite and documentation | 17 tests passed. Setup, source, licence, schema, and limits are documented. |
 
 ## Verification record
@@ -31,4 +31,4 @@ The [source registry](../config/phase1.toml) records exact versions. The raw DVC
 
 ## Remaining actions
 
-Configure DagsHub contributor credentials and verify visibility, then test real DVC push/pull and remote MLflow access. Review the inherited prototype's lineage before any new external copy of Git history. Review the SkillSpan and taxonomy evidence, then obtain permissioned India IT text for Phase 2. [Project gate checklist](PHASE1_CHECKLIST.md)
+Review the SkillSpan and taxonomy evidence, then obtain permissioned India IT text for Phase 2. Review the inherited prototype's lineage before reusing its historical artifacts. [Project gate checklist](PHASE1_CHECKLIST.md)

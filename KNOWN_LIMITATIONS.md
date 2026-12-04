@@ -6,4 +6,4 @@
 - The ESCO contribution is one software developer occupation with linked skill labels. Skill descriptions and the full English classification need a separate versioned release. O*NET is a U.S. reference.
 - SkillSpan has an upstream orphan BIO tag and identical token sequences occur across published splits. Provider group IDs are reused across splits, so group integrity requires upstream clarification or a documented alternative before relying on evaluation. The original labels and split membership were retained.
 - Full posting descriptions, approved PLFS/AISHE tables, academic curricula and consented learner inputs are still pending. Their storage contracts are present. The pipeline has neither collected private inputs nor populated supply data.
-- The historical tracked prototype demand and forecasts require an independent lineage and redistribution review. DagsHub credentials, repository visibility and authenticated transfer verification remain open.
+- The historical tracked prototype demand and forecasts require an independent lineage and redistribution review. The verified DagsHub transfer covered the approved Phase 1 DVC targets.

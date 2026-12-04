@@ -13,7 +13,8 @@
 | `python -m corenex.ingestion flow --with-db` | Prefect acquisition, validation and database loading completed for all five public assets. |
 | `python -m corenex.ingestion track` | Local SQLite MLflow run `b977d783a1084739bba462d3014a99d7` completed against Git revision `47539ff`. |
 | `python -m corenex.ingestion benchmark` | Downloaded and verified three pinned files. The quality check exited 1 for an orphan skill `I` tag in the test split. The report also records duplicate token sequence and source-index overlap across splits. |
-| DagsHub Git, DVC and tracking endpoint checks | Git read requested credentials. The anonymous repository API returned HTTP 403. The anonymous tracking probe returned HTTP 404. The DVC remote check reported “Unable to locate credentials.” Authenticated access, visibility, DVC transfer and tracking remain unverified. |
+| Authenticated DagsHub | OAuth authenticated as `priyxnshi` and confirmed the repository is public. Pushed 19 approved DVC cache objects. A fresh DagsHub Git clone fetched 19 objects, materialised 17 files, reproduced the lock and passed all 17 tests with disposable PostgreSQL. Remote MLflow verified the five row counts and ten source parameters in a finished run. [DagsHub MLflow run](https://dagshub.com/priyxnshi/CoreNex.mlflow/#/experiments/0/runs/063de250620d487684c819c25a38eb6c) |
+| Fresh PowerShell and VS Code | Verified the Data action in PowerShell 7.6.9 and the Database and Verify actions in Windows PowerShell with 17 tests passing. The workspace opened in VS Code and is configured for the Phase 1 interpreter. Published the Phase 1 branch to GitHub and verified the upstream branch. |
 
 ### Data-quality results
 

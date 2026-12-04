@@ -45,7 +45,8 @@ def main():
 
     env = dict(os.environ, AWS_ACCESS_KEY_ID=token, AWS_SECRET_ACCESS_KEY=token,
                AWS_EC2_METADATA_DISABLED="true", MLFLOW_TRACKING_USERNAME=username,
-               MLFLOW_TRACKING_PASSWORD=token, MLFLOW_TRACKING_URI=f"{HOST}/{REPO}.mlflow")
+               MLFLOW_TRACKING_PASSWORD=token, MLFLOW_TRACKING_URI=f"{HOST}/{REPO}.mlflow",
+               PYTHONIOENCODING="utf-8")
     # Scope the Git credential to DagsHub and keep it out of command arguments and config files.
     basic = base64.b64encode(f"{username}:{token}".encode()).decode()
     git_env = dict(env, GIT_TERMINAL_PROMPT="0", GIT_CONFIG_COUNT="1",
