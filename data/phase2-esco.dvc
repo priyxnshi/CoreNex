@@ -1,0 +1,6 @@
+outs:
+- md5: 9e28e7e49bd5f6db8abc2908f5928576.dir
+  size: 7923567
+  nfiles: 2
+  hash: md5
+  path: phase2-esco

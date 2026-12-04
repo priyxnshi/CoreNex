@@ -2,7 +2,13 @@
 
 ## 4 December 2026
 
-**Current milestone** — Phase 1 implementation and remote verification are complete. Acceptance is ready for review. Phase 2 has not started.
+**Current milestone** — Phase 2 English benchmark and skill extraction implementation underway. India-specific acceptance remains open pending a permissioned annotated corpus. Phase 3 has not started.
+
+## Phase 2 implementation
+
+- Phase 2 uses the Phase 1 validated Parquet release and the pinned SkillSpan source files. Phase 1 title metadata supports sampling, and its posting records lack full descriptions.
+- A separate Label Studio workflow supports permissioned India IT descriptions with a duplicate-group split and adjudicated holdout. [Annotation protocol](docs/PHASE2_ANNOTATION.md)
+- A compact two-head BERT and dictionary baseline share an exact-span benchmark. The [runbook](docs/PHASE2_RUNBOOK.md) covers preprocessing, local training and the versioned ESCO index.
 
 ## Phase 1 implementation
 

@@ -1,0 +1,29 @@
+{
+  "validation": [
+    ["troubleshoot defects in application code", "debug software"],
+    ["relocate existing records to a new system", "migrate existing data"],
+    ["querying with Structured Query Language", "SQL"],
+    ["build a small proof-of-concept application", "develop software prototype"],
+    ["apply reusable design patterns in code", "use software design patterns"],
+    ["seasonal parking allocation", null],
+    ["expense reimbursement schedule", null],
+    ["office dress code", null],
+    ["department cafeteria menu", null]
+  ],
+  "test": [
+    ["Python scripting language", "Python (computer programming)"],
+    ["Jenkins build automation server", "Jenkins (tools for software configuration management)"],
+    ["configure infrastructure with Puppet", "Puppet (tools for software configuration management)"],
+    ["object oriented coding approach", "use object-oriented programming"],
+    ["write concurrent programs", "use concurrent programming"],
+    ["functional style programming", "use functional programming"],
+    ["Eclipse programming IDE", "Eclipse (integrated development environment software)"],
+    ["Ruby programming language", "Ruby (computer programming)"],
+    ["Apple Xcode IDE", "Xcode"],
+    ["refactor a cloud deployment", "do cloud refactoring"],
+    ["facilities visitor parking pass", null],
+    ["pension policy eligibility", null],
+    ["cafeteria meal plan", null],
+    ["office relocation timetable", null]
+  ]
+}

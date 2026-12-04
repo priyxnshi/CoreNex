@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 .venv/
 .venv-phase1/
+.venv-phase2/
 venv/
 env/
 .python_env/
@@ -40,6 +41,10 @@ phase2_validation/
 /data/raw/benchmark/
 /data/restricted/
 /data/reports/
+/data/phase2-local/
+/data/phase2-taxonomy/
+/data/phase2-esco/
+/data/raw/phase2-esco/
 /.prefect/
 /mlruns/
 

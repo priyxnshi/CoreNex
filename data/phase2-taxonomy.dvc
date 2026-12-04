@@ -1,0 +1,6 @@
+outs:
+- md5: cff1daa1b0f5e274a2b145f541bafc46.dir
+  size: 1681047
+  nfiles: 7
+  hash: md5
+  path: phase2-taxonomy

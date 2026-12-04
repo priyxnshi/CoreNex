@@ -1,0 +1,7 @@
+<View>
+  <Labels name="skills" toName="description">
+    <Label value="hard_skill" background="#236B9B"/>
+    <Label value="soft_skill" background="#8A4675"/>
+  </Labels>
+  <Text name="description" value="$text"/>
+</View>

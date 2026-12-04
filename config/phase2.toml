@@ -1,0 +1,27 @@
+[skillspan]
+revision = "33062e6bd0e03a5e01ae299ce0518f4613ef4298"
+
+
+[bert]
+name = "google/bert_uncased_L-2_H-128_A-2"
+revision = "30b0a37ccaaa32f332884b96992754e246e48c5f"
+seed = 41
+epochs = 6
+batch_size = 32
+learning_rate = 0.00015
+max_length = 160
+threads = 2
+inside_weight = 2.5
+
+[embedding]
+name = "sentence-transformers/all-MiniLM-L6-v2"
+revision = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+threads = 2
+initial_threshold = 0.62
+margin = 0.08
+
+[esco]
+version = "v1.2.0"
+page_size = 200
+endpoint = "https://ec.europa.eu/esco/api/resource/skill"
+scheme = "http://data.europa.eu/esco/concept-scheme/skills"

@@ -14,5 +14,6 @@ CoreNex starts with information technology and software roles in India. It will 
 - [Phase 1 setup and reproduction](PIPELINE_DOCUMENTATION.md) covers the Windows environment, Prefect, PostgreSQL, DVC and DagsHub configuration.
 - [Phase 1 source research](DATA_SOURCE_RESEARCH.md) and [data dictionary](DATA_DICTIONARY.md) describe the acquired releases and schemas.
 - [Phase 1 report](docs/PHASE1_REPORT.md) records validation, tests and open acceptance gates.
+- [Phase 2 runbook](docs/PHASE2_RUNBOOK.md), [annotation protocol](docs/PHASE2_ANNOTATION.md) and [skill extraction API](API_DOCUMENTATION.md) describe the NLP workflow.
 
 This checkout contains a historical Streamlit prototype, weekly demand artifacts, and an earlier [UI completion report](docs/PHASE3_COMPLETION_REPORT.md). The current five-phase roadmap starts after the architecture, source strategy, and repository layout have been reviewed.

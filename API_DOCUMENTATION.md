@@ -1,0 +1,18 @@
+# Phase 2 skill extraction API
+
+Start locally from CoreNex with the versioned ESCO index and the local trained checkpoint.
+
+```powershell
+& .\.venv-phase2\Scripts\python.exe -m uvicorn corenex.nlp.service:app --host 127.0.0.1 --port 8010
+```
+
+`GET /health` gives the loaded extractor and taxonomy versions and taxonomy scope. `POST /v1/skills/extract` accepts a `text` string up to 24,000 characters and optional `document_kind` of `job_description`, `job_title`, `resume`, `syllabus`, or `curriculum`. The default is `job_description`. Resume and curricula evaluation requires separately approved data.
+
+```powershell
+$body = @{ text = 'Proficiency in Python and SQL is required.'; document_kind = 'job_description' } | ConvertTo-Json
+Invoke-RestMethod http://127.0.0.1:8010/v1/skills/extract -Method Post -ContentType 'application/json' -Body $body
+```
+
+Each result carries its phrase, fine-grained category, original extraction head, half-open span, model confidence, mapping status, accepted taxonomy item when available, and ranked alternatives. Offsets are Unicode code points in the echoed normalized text. Raw HTML offsets can change during normalization. The BERT score averages selected token probabilities and is uncalibrated. Mapping confidence is the retrieval score and uses a separate abstention threshold. The dictionary intentionally returns null for extraction confidence. Weak or ambiguous mappings preserve the extracted phrase and suggest a review reason. These review flags are not market emergence measurements.
+
+Configure `CORENEX_EXTRACTOR=dictionary` explicitly to run without the local BERT checkpoint. Override `CORENEX_TAXONOMY` or `CORENEX_BERT_PATH` for local artifact placement. Unsupported text and malformed payloads receive HTTP 422. Startup checks model and index availability. Request logging records only document kind, input length, mode and result count.
