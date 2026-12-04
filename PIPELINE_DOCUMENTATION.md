@@ -2,32 +2,27 @@
 
 ## Setup
 
-Run from the repository root. The Windows installation was tested on Python 3.13.9. The phase-specific lock captures the resolved Windows environment. Keep the prototype requirements separate.
+Run from the repository root in PowerShell or the VS Code terminal. The Windows installation was tested on Python 3.13.9. The Phase 1 runner invokes the workspace tools directly and supplies the virtual environment to DVC subprocesses.
 
 ```powershell
-py -3.13 -m venv .venv-phase1
-.\.venv-phase1\Scripts\Activate.ps1
-python -m pip install -r requirements-phase1.txt
-python -m pip check
+Set-Location 'C:\CoreNex'
+& .\scripts\phase1.ps1 Setup
+& .\scripts\phase1.ps1 Verify
 ```
 
 ## Acquire, validate and load
 
 ```powershell
-python -m corenex.ingestion acquire
-dvc repro
-python -m corenex.ingestion benchmark
-python -m corenex.ingestion migrate
-python -m corenex.ingestion load
+& .\scripts\phase1.ps1 Data
 ```
 
-After first acquisition for a changed registry, regenerate the raw DVC pointer with `dvc add data/raw/approved` before `dvc repro`. The benchmark command is separate and reports upstream label anomalies with a nonzero exit code. It downloads the three pinned files, preserves them and writes `data/reports/skillspan.json`. Treat that report as a Phase 2 input review.
+If you intentionally change the source registry, acquire the revised assets and update their DVC pointer with `& .\.venv-phase1\Scripts\dvc.exe add data/raw/approved` before reproducing the new revision. The separate `& .\scripts\phase1.ps1 Benchmark` command preserves the three pinned SkillSpan files and writes `data/reports/skillspan.json`. The pinned test split contains an upstream label anomaly, so this benchmark check returns a nonzero exit code and needs review. The public data build can run independently.
 
-For PostgreSQL, set `CORENEX_DATABASE_URL` through the session or secret store to a disposable or designated CoreNex database. In deployment, use a migration owner and a runtime account with only its required schema grants. The commands use transactional migrations and a transactional load. The advisory lock protects migration and load from overlapping database operations. Source checksums and the processed content determine the load identity. A replay of the same release returns the existing release ID.
+For PostgreSQL, set `CORENEX_DATABASE_URL` through the session or secret store to a disposable or designated CoreNex database, then run `& .\scripts\phase1.ps1 Database`. The commands use transactional migrations and a transactional load. The advisory lock protects migration and load from overlapping database operations. Source checksums and the processed content determine the load identity. A replay of the same release returns the existing release ID.
 
-Run `python -m pytest -q` after a build. Set `CORENEX_TEST_DATABASE_URL` to a disposable PostgreSQL database to include the migration and replay test. The database test deliberately attempts an invalid SQL update inside a rolled-back transaction.
+Run `& .\scripts\phase1.ps1 Verify` after a build. Set `CORENEX_TEST_DATABASE_URL` to a disposable PostgreSQL database to include the migration and replay test. The database test deliberately attempts an invalid SQL update inside a rolled-back transaction.
 
-To run the same local steps with Prefect task state and logs, use `python -m corenex.ingestion flow --with-db`. Without `--with-db`, the flow stops after the validated Parquet release. Run one build writer per workspace because local Parquet publication updates files individually. A database reader verifies the checksum of each parsed file before opening its transaction. Use separate workspaces for concurrent runs. `--root` and `--config` can be supplied before the command.
+To run the same local steps with Prefect task state and logs, use `& .\.venv-phase1\Scripts\python.exe -m corenex.ingestion flow --with-db`. Without `--with-db`, the flow stops after the validated Parquet release. Run one build writer per workspace because local Parquet publication updates files individually. A database reader verifies the checksum of each parsed file before opening its transaction. Use separate workspaces for concurrent runs. `--root` and `--config` can be supplied before the command.
 
 | Layer | Purpose |
 | --- | --- |
@@ -47,8 +42,8 @@ The named DVC remote is `dagshub`. The S3 endpoint is `https://dagshub.com/priyx
 
 ```powershell
 $env:MLFLOW_TRACKING_URI = 'https://dagshub.com/priyxnshi/CoreNex.mlflow'
-dvc push -r dagshub
-python -m corenex.ingestion track
+& .\.venv-phase1\Scripts\dvc.exe push -r dagshub data/raw/approved.dvc phase1_prepare
+& .\.venv-phase1\Scripts\python.exe -m corenex.ingestion track
 ```
 
-Run `track` from the committed revision after `dvc repro`. It logs row counts and source, Git and DVC references. Verify retrieval in a fresh clone with `dvc pull -r dagshub`, then run `dvc repro`, `python -m corenex.ingestion load` and the integration tests. Audit the branch ancestry and prototype artifacts before pushing Git history to DagsHub. [DVC configuration](https://dagshub.com/docs/integration_guide/dvc/), [MLflow authentication](https://dagshub.com/docs/feature_guide/experiment_tracking/)
+Run `track` from the committed revision after `& .\scripts\phase1.ps1 Data`. It logs row counts and source, Git and DVC references. Verify retrieval in a fresh clone with `& .\.venv-phase1\Scripts\dvc.exe pull -r dagshub`, then run the Data, Database and Verify actions. Audit the branch ancestry and prototype artifacts before pushing Git history to DagsHub. [DVC configuration](https://dagshub.com/docs/integration_guide/dvc/), [MLflow authentication](https://dagshub.com/docs/feature_guide/experiment_tracking/)
