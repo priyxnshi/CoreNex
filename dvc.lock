@@ -9,9 +9,9 @@ stages:
       size: 3021
     - path: corenex/ingestion
       hash: md5
-      md5: 2ef30a703e6d1de5298e148f80516e3b.dir
-      size: 114812
-      nfiles: 25
+      md5: fa13a1bb7aaa033af1f6337b0d6c7cbd.dir
+      size: 44459
+      nfiles: 13
     - path: data/raw/approved
       hash: md5
       md5: 3e7169862813bfed7a3ebd3b278e5805.dir

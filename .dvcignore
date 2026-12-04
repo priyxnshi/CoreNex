@@ -4,3 +4,7 @@
 /data/restricted/
 /data/features/
 /data/external/
+
+# Keep generated Python caches out of source dependency hashes.
+**/__pycache__/
+**/*.py[cod]

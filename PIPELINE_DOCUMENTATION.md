@@ -25,6 +25,8 @@ After first acquisition for a changed registry, regenerate the raw DVC pointer w
 
 For PostgreSQL, set `CORENEX_DATABASE_URL` through the session or secret store to a disposable or designated CoreNex database. In deployment, use a migration owner and a runtime account with only its required schema grants. The commands use transactional migrations and a transactional load. The advisory lock protects migration and load from overlapping database operations. Source checksums and the processed content determine the load identity. A replay of the same release returns the existing release ID.
 
+Run `python -m pytest -q` after a build. Set `CORENEX_TEST_DATABASE_URL` to a disposable PostgreSQL database to include the migration and replay test. The database test deliberately attempts an invalid SQL update inside a rolled-back transaction.
+
 To run the same local steps with Prefect task state and logs, use `python -m corenex.ingestion flow --with-db`. Without `--with-db`, the flow stops after the validated Parquet release. Run one build writer per workspace because local Parquet publication updates files individually. A database reader verifies the checksum of each parsed file before opening its transaction. Use separate workspaces for concurrent runs. `--root` and `--config` can be supplied before the command.
 
 | Layer | Purpose |
@@ -41,7 +43,7 @@ The HTTP transport retries transient status codes and honours rate limits. Tempo
 
 ### DagsHub and MLflow
 
-The named DVC remote is `dagshub`. The S3 endpoint is `https://dagshub.com/priyxnshi/CoreNex.s3`, and the tracking URI is `https://dagshub.com/priyxnshi/CoreNex.mlflow`. Configure contributor access before using it. DVC uses the process credentials `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` for its DagsHub-backed S3 endpoint. Set MLflow credentials through `MLFLOW_TRACKING_USERNAME` and `MLFLOW_TRACKING_PASSWORD`, with a DagsHub token stored as the latter in the secret store. Git authentication uses the credential manager or a secured CI credential.
+The named DVC remote is `dagshub`. The S3 endpoint is `https://dagshub.com/priyxnshi/CoreNex.s3`, and the tracking URI is `https://dagshub.com/priyxnshi/CoreNex.mlflow`. Configure contributor access before using it. DVC uses the process credentials `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` for its DagsHub-backed S3 endpoint. Supply the DagsHub token as both values, following DagsHub's S3 setup. Set MLflow credentials through `MLFLOW_TRACKING_USERNAME` and `MLFLOW_TRACKING_PASSWORD`, with a DagsHub token stored as the latter in the secret store. Git authentication uses the credential manager or a secured CI credential.
 
 ```powershell
 $env:MLFLOW_TRACKING_URI = 'https://dagshub.com/priyxnshi/CoreNex.mlflow'
