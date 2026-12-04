@@ -40,6 +40,19 @@ The HTTP transport retries transient status codes and honours rate limits. Tempo
 
 The named DVC remote is `dagshub`. The S3 endpoint is `https://dagshub.com/priyxnshi/CoreNex.s3`, and the tracking URI is `https://dagshub.com/priyxnshi/CoreNex.mlflow`. Configure contributor access before using it. DVC uses the process credentials `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` for its DagsHub-backed S3 endpoint. Supply the DagsHub token as both values, following DagsHub's S3 setup. Set MLflow credentials through `MLFLOW_TRACKING_USERNAME` and `MLFLOW_TRACKING_PASSWORD`, with a DagsHub token stored as the latter in the secret store. Git authentication uses the credential manager or a secured CI credential.
 
+For interactive sign-in, install the official client separately from the Phase 1 lock. The connection check uses the client's local sign-in and verifies the Git, DVC and MLflow endpoints. In CI, supply `DAGSHUB_USER_TOKEN` through the secret store and set `MLFLOW_TRACKING_USERNAME` if the authenticated contributor differs from the repository owner.
+
+```powershell
+& .\.venv-phase1\Scripts\python.exe -m venv .venv-phase1\dagshub-auth
+& .\.venv-phase1\dagshub-auth\Scripts\python.exe -m pip install dagshub==0.7.3
+& .\.venv-phase1\dagshub-auth\Scripts\dagshub.exe login
+& .\.venv-phase1\dagshub-auth\Scripts\python.exe .\scripts\connect-dagshub.py
+```
+
+After the connection check succeeds, add `--publish-data` to push the approved DVC targets and record the Phase 1 run in MLflow. [Official DagsHub sign-in](https://dagshub.com/docs/client/reference/auth/)
+
+For an environment that already supplies separate DVC and MLflow credentials, use the executables directly.
+
 ```powershell
 $env:MLFLOW_TRACKING_URI = 'https://dagshub.com/priyxnshi/CoreNex.mlflow'
 & .\.venv-phase1\Scripts\dvc.exe push -r dagshub data/raw/approved.dvc phase1_prepare
