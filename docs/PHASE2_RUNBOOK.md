@@ -20,9 +20,11 @@ $env:PYTHONIOENCODING = 'utf-8'
 
 Use `--checkpoint` with a new local path for a second run. The default checkpoint is `data/phase2-local/bert`. Use DagsHub OAuth and the tracked Phase 2 reports to publish aggregate evidence. The benchmark source files, Hugging Face cache, and learned weights are local. Review downstream redistribution conditions before publishing weights.
 
+Length-bucketed batches reduce CPU padding while preserving a seeded order. Run `python -m corenex.nlp.inspect_errors` with the Phase 2 interpreter after training to inspect attributed false positives and false negatives locally. For remote tracking, set the authenticated MLflow environment used by Phase 1 and run `python -m corenex.nlp.tracking` with the Phase 2 interpreter. This publishes the run's aggregate metrics and checksums.
+
 ## ESCO and FAISS
 
-For the released software-developer index, pull its approved output via DVC or rebuild it:
+For the released software-developer index and normalized English skills pillar, use the authenticated Phase 1 DVC executable to run `dvc pull -r dagshub data/phase2-esco.dvc data/phase2-taxonomy.dvc`. To rebuild the linked index:
 
 ```powershell
 & .\.venv-phase2\Scripts\python.exe -m corenex.nlp.esco --linked
