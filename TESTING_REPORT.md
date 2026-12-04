@@ -9,8 +9,11 @@
 | `dvc repro` and `dvc status` | Phase 1 build ran, generated its lock and reported data and pipelines up to date. |
 | `python -m pytest -q` | 17 passed, including fixture acquisition, formats, posting cleanup and deduplication, validation failure, prior release preservation, real release checksum and PostgreSQL replay. |
 | `dvc push -r phase1-smoke` | 19 objects transferred to the disposable local DVC remote. |
+| Fresh clone and `dvc pull -r phase1-smoke` | Retrieved 19 cache objects and checked out 17 files. `dvc repro` rebuilt interim data while preserving the lock. All 17 tests passed in the fresh checkout. |
+| `python -m corenex.ingestion flow --with-db` | Prefect acquisition, validation and database loading completed for all five public assets. |
+| `python -m corenex.ingestion track` | Local SQLite MLflow run `b977d783a1084739bba462d3014a99d7` completed against Git revision `47539ff`. |
 | `python -m corenex.ingestion benchmark` | Downloaded and verified three pinned files. The quality check exited 1 for an orphan skill `I` tag in the test split. The report also records duplicate token sequence and source-index overlap across splits. |
-| DagsHub Git and tracking endpoint checks | Git read requested credentials. The anonymous repository API returned HTTP 403. The anonymous tracking probe returned HTTP 404. Authenticated access, visibility, DVC transfer and tracking remain unverified. |
+| DagsHub Git, DVC and tracking endpoint checks | Git read requested credentials. The anonymous repository API returned HTTP 403. The anonymous tracking probe returned HTTP 404. The DVC remote check reported “Unable to locate credentials.” Authenticated access, visibility, DVC transfer and tracking remain unverified. |
 
 ### Data-quality results
 

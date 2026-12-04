@@ -8,6 +8,7 @@
 
 - The pinned public release covers 786 filtered India IT listing metadata records from Lynceus, 76 Jobspiq skill rows and 27 salary rows, 31,821 O*NET software links, and 108 ESCO links for the software developer occupation.
 - The release is traceable through immutable raw manifests, DVC-tracked inputs and outputs, and transactional PostgreSQL loads. The runbook records the environment, commands and credential setup. [Pipeline documentation](PIPELINE_DOCUMENTATION.md)
+- Prefect completed end to end, and a fresh Git clone retrieved the approved files from a local DVC remote, reproduced the lock and passed all 17 tests. [Phase 1 report](docs/PHASE1_REPORT.md)
 - SkillSpan's original three splits are accessible from pinned files. Label validation flagged one orphan skill tag in test and logged overlap diagnostics. Resolve these checks before treating the splits as benchmark evidence. [Known limitations](KNOWN_LIMITATIONS.md)
 - DagsHub's Git and DVC endpoints are configured for `priyxnshi/CoreNex`. The Git read check required authentication. Repository visibility and authenticated DVC push/pull and remote MLflow remain unverified.
 

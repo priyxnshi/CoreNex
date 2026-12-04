@@ -13,5 +13,6 @@ CoreNex starts with information technology and software roles in India. It will 
 - [Project status](PROJECT_STATUS.md) records the baseline inspection and decisions required for Phase 1.
 - [Phase 1 setup and reproduction](PIPELINE_DOCUMENTATION.md) covers the Windows environment, Prefect, PostgreSQL, DVC and DagsHub configuration.
 - [Phase 1 source research](DATA_SOURCE_RESEARCH.md) and [data dictionary](DATA_DICTIONARY.md) describe the acquired releases and schemas.
+- [Phase 1 report](docs/PHASE1_REPORT.md) records validation, tests and open acceptance gates.
 
 This checkout contains a historical Streamlit prototype, weekly demand artifacts, and an earlier [UI completion report](docs/PHASE3_COMPLETION_REPORT.md). The current five-phase roadmap starts after the architecture, source strategy, and repository layout have been reviewed.
