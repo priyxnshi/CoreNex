@@ -17,5 +17,6 @@ CoreNex starts with information technology and software roles in India. It will 
 - [Phase 2 runbook](docs/PHASE2_RUNBOOK.md), [annotation protocol](docs/PHASE2_ANNOTATION.md) and [skill extraction API](API_DOCUMENTATION.md) describe the NLP workflow.
 - [Phase 2 report](docs/PHASE2_REPORT.md) and [model card](MODEL_CARD.md) record measured performance and open acceptance criteria.
 - [Phase 3 report](docs/PHASE3_REPORT.md) and [forecasting runbook](docs/PHASE3_RUNBOOK.md) cover the monthly skill-demand engine, rolling-origin evaluation and data-readiness findings.
+- [Phase 4 report](docs/PHASE4_REPORT.md) and [supply runbook](docs/PHASE4_RUNBOOK.md) cover the curriculum pilot, comparable flow methodology, SGI, recommendations and remaining evidence gates.
 
 This checkout contains a historical Streamlit prototype, weekly demand artifacts, and an earlier [UI completion report](docs/PHASE3_COMPLETION_REPORT.md). The current five-phase roadmap starts after the architecture, source strategy, and repository layout have been reviewed.

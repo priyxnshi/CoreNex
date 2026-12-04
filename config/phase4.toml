@@ -1,0 +1,8 @@
+[policy]
+version = "phase4-supply-gap-v1"
+minimum_stratum_assessed = 30
+minimum_learner_cell = 20
+minimum_calibration_postings = 50
+minimum_demand_skill_months = 6
+material_sgi = 0.10
+wilson_z = 1.96

@@ -1,0 +1,19 @@
+[
+  {
+    "document_id": "iisc-ds286-2016-outline",
+    "institution": "Indian Institute of Science",
+    "academic_year": "2016-17",
+    "course_id": "DS286",
+    "course_title": "Data Structures and Programming",
+    "course_scope": "archived course introduction, selected outline and objectives pages",
+    "filename": "DS286.pdf",
+    "sha256": "8f8a4ac519994520d24674c95d48754233ac937119b6aec539217260915f79c9",
+    "url": "https://cds.iisc.ac.in/wp-content/uploads/DS286.AUG2016.L1.Introduction.pdf",
+    "licence": "CC-BY-4.0",
+    "attribution": "Yogesh Simmhan, Department of Computational and Data Sciences, Indian Institute of Science, 2016. CoreNex selected pages and transformed recognized mentions into taxonomy-linked evidence.",
+    "rights_ref": "https://cds.iisc.ac.in/wp-content/uploads/DS286.AUG2016.L1.Introduction.pdf#page=1",
+    "analysis_approved": true,
+    "publish_summary": true,
+    "pages": [3, 24]
+  }
+]

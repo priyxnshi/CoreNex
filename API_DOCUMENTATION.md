@@ -32,3 +32,20 @@ Invoke-RestMethod 'http://127.0.0.1:8011/v1/forecasts?skill_id=example&horizon=3
 `GET /v1/forecasts` requires a standardized `skill_id` and a `horizon` of 3, 6 or 12 months. `geography` and `occupation` accept bundle codes and default to `ALL`. Unsupported horizons or malformed inputs return HTTP 422. A cohort with insufficient history returns HTTP 200, `status=insufficient_history`, the reason and known coverage, and an empty future curve.
 
 A configured forecast release can return the observed month and share history, forecast month and share pairs, end-horizon interval and nominal coverage where fitted, model version, evaluation metrics, data coverage, taxonomy and source versions, and timestamp and information cutoff. Shares use fractions between 0 and 1. `GET /v1/forecasts/readiness` reports the checked public evidence and the currently loaded forecast release state.
+
+# Phase 4 supply and gaps API
+
+Run `corenex.supply.service:app` as described in the [Phase 4 runbook](docs/PHASE4_RUNBOOK.md). `GET /v1/supply/readiness` summarizes approved data and loaded evidence. `GET /v1/curricula/institutions` takes `institution` and `academic_year` and returns documented topic coverage.
+
+| GET route | Purpose |
+| --- | --- |
+| `/v1/supply/estimates` | Supply estimate for `skill_id`, when eligible. |
+| `/v1/gaps` | Comparable demand, supply, SGI and sensitivity for `skill_id`. |
+| `/v1/gaps/rankings/{direction}` | `shortage`, `surplus` or `balanced` groups. |
+| `/v1/gaps/emerging` | Skills with the Phase 3 sustained-growth signal and positive forecast share change. |
+| `/v1/gaps/signals/{signal}` | `highest_demand`, `growing`, `declining`, `uncertain` or `insufficient` groups. |
+| `/v1/recommendations/students` | Transparent learning priorities for the target cohort. |
+| `/v1/recommendations/institutions` | Curriculum gaps for `institution` and `academic_year` with a matching complete review. |
+| `/v1/policy/regions` | Region-scoped training investment signals. |
+
+The market endpoints take `geography`, `occupation`, `month` (first of the calendar month), `horizon` (3, 6 or 12), `taxonomy`, and `crosswalk`. Lists take an optional `limit` up to 100. Responses carry status, reason, release version, generation timestamp and result items. Insufficient evidence returns HTTP 200 with a reason, while invalid months and horizons return HTTP 422. The aggregate release includes evidence references and the versions used to produce each estimate. [Comparison methodology](docs/PHASE4_REPORT.md)

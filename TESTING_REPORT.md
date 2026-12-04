@@ -48,3 +48,13 @@ The [phase checklist](docs/PHASE1_CHECKLIST.md) captures intended steps. [Pipeli
 | Temporal and aggregation fixtures | Verified release-time filtering, rolling selection and later evaluation at 3, 6 and 12 months, common model origins, cohort denominators, duplicate and missing handling, and sparse or stale history. |
 | Live FastAPI on loopback | The real-data audit reported zero eligible series. Requests at 3, 6 and 12 months returned `insufficient_history`; horizon 4 returned HTTP 422. |
 | DagsHub | DVC transferred nine approved cache objects and reported the forecast evidence pointers in sync. MLflow stored the public data-readiness audit. [Audit run](https://dagshub.com/priyxnshi/CoreNex.mlflow/#/experiments/2/runs/67465e26f4bc423f9b06a72ca0fc91c4) |
+
+## Phase 4 checks
+
+| Check | Result |
+| --- | --- |
+| Formula, consistency, API and privacy tests | 22 tests passed. Known values include the illustrative 80 demand and 40 supply case, zero and missing denominators, extreme valid numbers, incompatible units, alignment failures, scenario-sensitive rankings, curriculum review and privacy suppression. |
+| Real curriculum pipeline | Pinned IISc outline PDF pages 3 and 24 processed with the Phase 2 dictionary and ESCO v1.2.0. One distinct skill, C++, was confirmed by spot checking the source. |
+| Live FastAPI on loopback | The institution endpoint returned historical IISc evidence. Current supply, gap and recommendation endpoints reported insufficient evidence. |
+| DagsHub | Four approved DVC cache objects transferred, covering the three public deliverables and directory entry. MLflow recorded the data and curriculum audit. [Audit run](https://dagshub.com/priyxnshi/CoreNex.mlflow/#/experiments/3/runs/114587150d3e4f5b843071107a6ffb22) |
+| Faculty and user acceptance | No review or trial results were available. [Evaluation protocol](docs/PHASE4_REPORT.md) |

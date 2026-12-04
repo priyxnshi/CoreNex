@@ -1,0 +1,20 @@
+{
+  "v1.2.0": {
+    "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f": {
+      "label": "C++",
+      "why_it_matters": "C++ supports implementation of data structures and object-oriented programs, including software where memory use matters.",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "MIT OpenCourseWare Introduction to C++",
+          "url": "https://ocw.mit.edu/courses/6-096-introduction-to-c-january-iap-2011/",
+          "verified_on": "2026-12-05"
+        }
+      ],
+      "evidence": [
+        "https://ocw.mit.edu/courses/6-096-introduction-to-c-january-iap-2011/pages/syllabus/",
+        "https://cds.iisc.ac.in/courses/ds286/"
+      ]
+    }
+  }
+}

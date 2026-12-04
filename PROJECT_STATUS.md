@@ -1,5 +1,9 @@
 # Project status
 
+## 5 December 2026
+
+**Current milestone** — Phase 4 implementation and curriculum pilot. The IISc outline documents C++ exposure in one historical course. No comparable assessed entrant supply or Phase 3 market forecasts were available for a real SGI. Faculty agreement and user rating remain unmeasured. [Phase 4 report](docs/PHASE4_REPORT.md)
+
 ## 4 December 2026
 
 **Current milestone** — Phase 3 forecasting implementation and data-readiness audit. India-specific Phase 2 model acceptance and genuine Phase 3 market evaluation remain open.
