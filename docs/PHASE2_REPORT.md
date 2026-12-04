@@ -27,9 +27,13 @@
 
 BERT's validation F1 rose from 0.200 to 0.284 over six epochs. Validation selected epoch six. On test, the model added recall while increasing false positives from 192 to 2,684. The local error sample includes technical terms predicted in contexts the benchmark leaves unlabelled, broad verbal spans that encompass multiple concepts, and misses on long activity spans. The exact-span F1 target of 0.70 was not reached. Use this checkpoint for experimentation. [Profile and detailed results](../reports/phase2/skillspan-evaluation.json), [DagsHub MLflow run](https://dagshub.com/priyxnshi/CoreNex.mlflow/#/experiments/1/runs/cb781229ca304e4592ef29ab56d8148c)
 
+A follow-up kept the checkpoint fixed and selected per-head confidence thresholds using validation only. On the previously used test split, filtered precision was **0.333**, recall was **0.319**, and exact-span F1 was **0.326**. False positives dropped from 2,684 to 1,446. The API enables this filter for the matching checkpoint checksum. This is a rescoring of the same English benchmark and still falls below the 0.70 target. [Exact follow-up metrics](../reports/phase2/skillspan-confidence-followup.json), [MLflow follow-up](https://dagshub.com/priyxnshi/CoreNex.mlflow/#/experiments/1/runs/f4108da76c58462b84fecb1532eedc93)
+
 ## India evaluation
 
 No score is available. The Phase 1 source has 786 India IT posting metadata records and zero populated descriptions. Independent manual labels, annotator agreement and near-duplicate audit cannot be assessed until the permissioned source is delivered. The English and taxonomy results apply to their own test sets.
+
+The source review did not identify a public corpus that meets the text rights, diversity and gold annotation criteria. The evaluator now verifies a content hash for the original test partition and can audit an annotation export without running inference. [Online source review](PHASE2_INDIA_SOURCE_REVIEW.md)
 
 ## Taxonomy
 
@@ -43,7 +47,7 @@ The hand-written retrieval test covers ten positive paraphrases and four unrelat
 - [Normalized ESCO skills pillar pointer](../data/phase2-esco.dvc), [linked FAISS index pointer](../data/phase2-taxonomy.dvc), and [retrieval evaluation fixture](../config/phase2-mapping-cases.json)
 - [API contract](../API_DOCUMENTATION.md), [model card](../MODEL_CARD.md), [reproduction commands](PHASE2_RUNBOOK.md), and [Label Studio template](../config/label-studio-phase2.xml)
 
-The eight Phase 2 tests passed, including actual checkpoint and FAISS loading through FastAPI. All 17 Phase 1 tests passed separately with PostgreSQL. The [testing report](../TESTING_REPORT.md) records commands and artifact verification.
+The nine Phase 2 tests passed, including actual checkpoint and FAISS loading through FastAPI and rejection of a substituted holdout. All 17 Phase 1 tests passed separately with PostgreSQL during the pilot. The [testing report](../TESTING_REPORT.md) records commands and artifact verification.
 
 ## Open criteria
 

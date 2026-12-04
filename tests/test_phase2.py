@@ -85,6 +85,38 @@ def test_annotation_groups_near_duplicates_and_converts_utf16_offsets():
         clean_records([dict(template, id="a", text=body, evaluation_and_annotation_allowed=False)])
 
 
+def test_india_holdout_seal_rejects_swapped_partitions(tmp_path, monkeypatch):
+    import json
+
+    from corenex.nlp import annotation
+
+    monkeypatch.setattr(annotation, "DATA", tmp_path)
+    restricted = tmp_path / "restricted"
+    restricted.mkdir()
+    source = restricted / "postings.jsonl"
+    rows = [{
+        "id": str(index), "country": "IN", "role": "developer", "seniority": "junior",
+        "employer_type": "enterprise", "region": "Karnataka", "source": "fixture", "rights_ref": "unit-test",
+        "evaluation_and_annotation_allowed": True, "text": " ".join(f"term{index}x{part}" for part in range(25)),
+    } for index in range(9)]
+    source.write_text("\n".join(json.dumps(row) for row in rows), encoding="utf-8")
+    destination = restricted / "tasks"
+    counts = annotation.prepare_tasks(source, destination)
+    test = destination / "test.json"
+    tasks = json.loads(test.read_text(encoding="utf-8"))
+    for task in tasks:
+        task["annotations"] = [{"completed_by": 1, "result": []}]
+    export = restricted / "test-export.json"
+    export.write_text(json.dumps(tasks), encoding="utf-8")
+    gold, evidence = annotation.validate_export(export, test)
+    assert len(gold) == counts["test"]
+    assert len(evidence["partition_sha256"]) == 64
+
+    test.write_bytes((destination / "train.json").read_bytes())
+    with pytest.raises(ValueError, match="does not match its original seal"):
+        annotation.validate_export(export, test)
+
+
 def test_fastapi_schema_and_unmatched_span():
     linker = SimpleNamespace(source={"version": "test", "scope": "fixture"}, threshold=0.99, margin=0.08,
                              candidates=lambda phrases: [[] for _ in phrases])
@@ -108,6 +140,7 @@ def test_fastapi_loaded_artifacts():
     with TestClient(app) as client:
         health = client.get("/health").json()
         assert health["extractor_mode"] == "bert"
+        assert health["span_thresholds"] == {"skill": 0.75, "knowledge": 0.65}
         reply = client.post("/v1/skills/extract", json={
             "text": "Proficiency in Python and SQL is required. Experience developing REST APIs. "
                     "Strong communication skills and the ability to work independently.",
@@ -115,6 +148,7 @@ def test_fastapi_loaded_artifacts():
         assert reply.status_code == 200, reply.text
         payload = reply.json()
         assert payload["model_version"] == health["model_version"]
+        assert payload["span_thresholds"] == health["span_thresholds"]
         assert payload["skills"]
         assert all(payload["normalized_text"][item["start"]:item["end"]] == item["phrase"]
                    for item in payload["skills"])

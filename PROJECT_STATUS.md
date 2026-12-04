@@ -9,7 +9,8 @@
 - Phase 2 uses the Phase 1 validated Parquet release and the pinned SkillSpan source files. Phase 1 title metadata supports sampling, and its posting records lack full descriptions.
 - A separate Label Studio workflow supports permissioned India IT descriptions with a duplicate-group split and adjudicated holdout. [Annotation protocol](docs/PHASE2_ANNOTATION.md)
 - A compact two-head BERT and dictionary baseline share an exact-span benchmark. The [runbook](docs/PHASE2_RUNBOOK.md) covers preprocessing, local training and the versioned ESCO index.
-- Held-out SkillSpan F1 is 0.294 for BERT and 0.176 for the dictionary. The 0.70 BERT target remains unmet. FastAPI loaded the real checkpoint and index in tests. GitHub and DagsHub carry the code and aggregate evidence. [Phase 2 report](docs/PHASE2_REPORT.md)
+- Held-out SkillSpan F1 is 0.294 for unfiltered BERT and 0.176 for the dictionary. The validation-selected filter raised BERT F1 to 0.326 on the previously used test set. The 0.70 target remains unmet. [Phase 2 report](docs/PHASE2_REPORT.md)
+- The online source review found no public India corpus meeting the rights, diversity and annotation requirements. The local annotation workflow now verifies an immutable test partition hash and supports export preflight. [India corpus source review](docs/PHASE2_INDIA_SOURCE_REVIEW.md)
 
 ## Phase 1 implementation
 

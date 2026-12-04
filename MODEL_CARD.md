@@ -19,3 +19,5 @@ Exact span metrics compare the dictionary and BERT on the same benchmark test vi
 The six-epoch CPU run selected epoch six by validation F1. On 3,568 held-out SkillSpan rows, BERT reached micro precision 0.241, recall 0.376 and F1 0.294. The dictionary scored 0.552, 0.105 and 0.176. BERT missed the 0.70 target and over-predicted spans. The recorded checkpoint is `skillspan-bert-20261204T125722Z` with SHA-256 `b8bbf830ad2382f8cf2458c732ea8d9bb255b1ee3e3d60463e061a559d9919b4`. India transfer has no measured score. [Phase 2 report](docs/PHASE2_REPORT.md)
 
 India posting evaluation and adaptation, handoff of raw benchmark data, and public distribution of trained weights remain separately governed. Keep learner data out of the public artifact path. [Annotation protocol](docs/PHASE2_ANNOTATION.md), [Licence record](DATA_LICENSES.md)
+
+The API applies validation-selected confidence thresholds to the checksum-matching checkpoint. In a follow-up on the previous English test split, precision increased to 0.333 and recall fell to 0.319. F1 rose to 0.326. These confidence scores remain uncalibrated. [Follow-up results](reports/phase2/skillspan-confidence-followup.json)

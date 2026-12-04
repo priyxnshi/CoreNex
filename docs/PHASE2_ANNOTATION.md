@@ -20,6 +20,8 @@ Put the approved input JSONL under `data/restricted`. Each row needs `id`, `coun
 
 The split groups exact and five-token shingle near duplicates before assignment. Review remaining suspected duplicates across split boundaries, especially postings shared by staffing and employer sites. Manage train, validation and test in separate projects or with equivalent access controls. Import the corresponding tasks and [labels](../config/label-studio-phase2.xml). Keep the sealed test tasks and annotations out of model development, validation and threshold selection.
 
+Keep `seal.json` alongside the generated task files. It records the source and partition hashes. The evaluator checks the original test partition before reading the annotations and records the hashes of the corpus, partition and export. Use `--validate-only` to check an export without running inference.
+
 When the held-out annotations are independently complete and adjudicated, run:
 
 ```powershell

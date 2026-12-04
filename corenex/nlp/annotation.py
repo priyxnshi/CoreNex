@@ -7,6 +7,7 @@ import random
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from corenex.ingestion.acquisition import digest
 from .benchmark import scores
 from .settings import DATA
 from .text import prepare, words
@@ -99,14 +100,36 @@ def prepare_tasks(source, destination):
     if not records:
         raise ValueError("no permissioned India job descriptions supplied")
     partitions = assignments(records)
+    if not all(partitions.values()):
+        raise ValueError("the source needs enough distinct posting groups for train, validation and test")
     destination.mkdir(parents=True, exist_ok=False)
+    seal = {"version": 1, "source_sha256": digest(source), "splits": {}}
     for split, postings in partitions.items():
         data = [{"data": {"posting_id": record["id"], "text": record["text"], "sha256": record["sha256"],
                           "role": record["role"], "seniority": record["seniority"],
                           "employer_type": record["employer_type"]}} for record in postings]
-        (destination / f"{split}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2),
-                                                  encoding="utf-8")
+        path = destination / f"{split}.json"
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        seal["splits"][split] = {"sha256": digest(path), "rows": len(data)}
+    (destination / "seal.json").write_text(json.dumps(seal, indent=2), encoding="utf-8")
     return {name: len(postings) for name, postings in partitions.items()}
+
+
+def verify_partition(tasks_path, expected_split):
+    if expected_split not in SPLITS or tasks_path.name != f"{expected_split}.json":
+        raise ValueError(f"expected the sealed {expected_split}.json partition")
+    seal_path = tasks_path.parent / "seal.json"
+    if not seal_path.is_file():
+        raise ValueError("partition seal is missing; prepare the tasks again from the approved input")
+    seal = json.loads(seal_path.read_text(encoding="utf-8"))
+    record = seal.get("splits", {}).get(expected_split, {})
+    contents = tasks_path.read_bytes()
+    if seal.get("version") != 1 or hashlib.sha256(contents).hexdigest() != record.get("sha256"):
+        raise ValueError(f"{expected_split} partition does not match its original seal")
+    tasks = json.loads(contents)
+    if not tasks or len(tasks) != record.get("rows"):
+        raise ValueError(f"{expected_split} partition has an incorrect sealed posting count")
+    return tasks, seal
 
 
 def label_results(text, results):
@@ -126,18 +149,20 @@ def label_results(text, results):
         if 0 <= provided_start < provided_end <= len(text) and text[provided_start:provided_end] == value["text"]:
             start, end = provided_start, provided_end
         else:
-            start, end = positions[provided_start], positions[provided_end]
-        if (len(labels) != 1 or labels[0] not in ALLOWED_LABELS or end <= start
+            start, end = positions.get(provided_start), positions.get(provided_end)
+        if (len(labels) != 1 or labels[0] not in ALLOWED_LABELS
+                or start is None or end is None or end <= start
                 or text[start:end] != value["text"]):
             raise ValueError("invalid Label Studio annotation text, offsets, or label")
         spans.add((labels[0], start, end))
     return spans
 
 
-def validate_export(path, tasks_path, adjudicator=None):
+def validate_export(path, tasks_path, adjudicator=None, *, expected_split="test"):
     if not restricted(path) or not restricted(tasks_path):
         raise ValueError("annotation export and sealed tasks must stay in the restricted path")
-    tasks = {x["data"]["posting_id"]: x["data"] for x in json.loads(tasks_path.read_text(encoding="utf-8"))}
+    sealed, seal = verify_partition(tasks_path, expected_split)
+    tasks = {x["data"]["posting_id"]: x["data"] for x in sealed}
     exported = json.loads(path.read_text(encoding="utf-8"))
     duplicates = set()
     agreement = [0, 0, 0]
@@ -146,8 +171,8 @@ def validate_export(path, tasks_path, adjudicator=None):
     for task in exported:
         item = task["data"]
         posting_id = item["posting_id"]
-        original = tasks[posting_id]
-        if (posting_id in duplicates or item["text"] != original["text"]
+        original = tasks.get(posting_id)
+        if (original is None or posting_id in duplicates or item["text"] != original["text"]
                 or item["sha256"] != original["sha256"]):
             raise ValueError("annotation text differs from the sealed task")
         duplicates.add(posting_id)
@@ -175,7 +200,9 @@ def validate_export(path, tasks_path, adjudicator=None):
         gold.append((item["text"], official if official is not None else submissions[0]))
     if duplicates != tasks.keys():
         raise ValueError("annotation export is missing sealed tasks")
-    return gold, {"paired_documents": pairs, "exact_span_agreement": scores(*agreement) if pairs else None}
+    return gold, {"paired_documents": pairs, "exact_span_agreement": scores(*agreement) if pairs else None,
+                  "partition_sha256": seal["splits"][expected_split]["sha256"],
+                  "corpus_source_sha256": seal["source_sha256"], "annotation_export_sha256": digest(path)}
 
 
 if __name__ == "__main__":

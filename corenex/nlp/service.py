@@ -1,5 +1,6 @@
 """Inference service for normalized structured skill spans."""
 
+import json
 import logging
 import os
 import re
@@ -12,11 +13,12 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field
 
+from corenex.ingestion.acquisition import digest
 from .benchmark import LABELS, from_tags
 from .bert import TAGS, BertForSkillSpans, encode, infer
 from .lexicon import baseline, category
 from .linking import Linker, decide
-from .settings import DATA, LOCAL
+from .settings import DATA, LOCAL, ROOT
 from .taxonomy import phase1_concepts
 from .text import language, prepare, sentences
 
@@ -61,6 +63,7 @@ class ExtractResponse(BaseModel):
     model_version: str
     taxonomy_version: str
     taxonomy_scope: str
+    span_thresholds: dict[str, float]
     skills: list[Skill]
 
 
@@ -88,11 +91,12 @@ def review_reason(phrase, status, context="", candidates=()):
 
 
 class Engine:
-    def __init__(self, linker, dictionary, model=None, tokenizer=None):
+    def __init__(self, linker, dictionary, model=None, tokenizer=None, *, span_thresholds=None):
         self.linker = linker
         self.dictionary = dictionary
         self.model = model
         self.tokenizer = tokenizer
+        self.span_thresholds = span_thresholds or {}
         self.mode = "bert" if model is not None else "dictionary"
         self.version = model.config.corenex_version if model is not None else "corenex-dictionary-v1"
         self.lock = threading.Lock()
@@ -115,8 +119,9 @@ class Engine:
                 values, ids = probability[:, layer].max(-1)
                 tags = [TAGS[tag] for tag in ids.tolist()]
                 for start, end in from_tags(tags):
-                    result.append((label, block[start].start, block[end - 1].end,
-                                   float(values[start:end].mean())))
+                    confidence = float(values[start:end].mean())
+                    if confidence >= self.span_thresholds.get(label, 0):
+                        result.append((label, block[start].start, block[end - 1].end, confidence))
         return sorted(result, key=lambda span: (span[1], span[2], span[0]))
 
     def extract(self, text):
@@ -145,7 +150,18 @@ class Engine:
         return ExtractResponse(normalized_text=normalized, offset_unit="normalized_unicode_codepoint",
                                language=detected, extractor_mode=self.mode, model_version=self.version,
                                taxonomy_version=self.linker.source["version"],
-                               taxonomy_scope=self.linker.source["scope"], skills=skills)
+                               taxonomy_scope=self.linker.source["scope"],
+                               span_thresholds=self.span_thresholds, skills=skills)
+
+
+def thresholds_for(checkpoint):
+    path = ROOT / "reports" / "phase2" / "skillspan-confidence-followup.json"
+    if not path.is_file():
+        return {}
+    profile = json.loads(path.read_text(encoding="utf-8"))
+    if profile["checkpoint_sha256"] != digest(checkpoint / "model.safetensors"):
+        return {}
+    return profile["thresholds"]
 
 
 def load_engine():
@@ -163,7 +179,7 @@ def load_engine():
     checkpoint = Path(os.getenv("CORENEX_BERT_PATH", str(LOCAL / "bert")))
     model = BertForSkillSpans.from_pretrained(checkpoint, local_files_only=True, use_safetensors=True)
     tokenizer = AutoTokenizer.from_pretrained(checkpoint, local_files_only=True, use_fast=True)
-    return Engine(linker, lexicon, model, tokenizer)
+    return Engine(linker, lexicon, model, tokenizer, span_thresholds=thresholds_for(checkpoint))
 
 
 def create_app(loader=load_engine):
@@ -178,7 +194,8 @@ def create_app(loader=load_engine):
     def health(request: Request):
         active = request.app.state.engine
         return {"status": "ready", "model_version": active.version, "extractor_mode": active.mode,
-                "taxonomy_version": active.linker.source["version"], "taxonomy_scope": active.linker.source["scope"]}
+                "taxonomy_version": active.linker.source["version"], "taxonomy_scope": active.linker.source["scope"],
+                "span_thresholds": active.span_thresholds}
 
     @service.post("/v1/skills/extract", response_model=ExtractResponse)
     def extract(body: ExtractRequest, request: Request):

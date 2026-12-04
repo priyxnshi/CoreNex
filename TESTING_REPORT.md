@@ -38,3 +38,4 @@ The [phase checklist](docs/PHASE1_CHECKLIST.md) captures intended steps. [Pipeli
 | ESCO full skills extraction and linked index | 14,359 normalized active skills and 108 active indexed concepts. File hashes verified. |
 | Authenticated DagsHub cache push and fresh pull | 11 cache objects fetched and nine output files materialized. Both pointers reported up to date. |
 | Six-epoch BERT and dictionary | BERT 0.294 and dictionary 0.176 test micro F1 on 3,568 SkillSpan rows. [Exact metrics](reports/phase2/skillspan-evaluation.json) |
+| Phase 2 follow-up | 9 tests passed with the real model and index. The suite rejects a training partition substituted for the sealed holdout. The filtered model reached F1 0.326 on the previously used English test set. [Metrics](reports/phase2/skillspan-confidence-followup.json) |
