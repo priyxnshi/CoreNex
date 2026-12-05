@@ -6,6 +6,13 @@ CoreNex starts with information technology and software roles in India. It will 
 
 The primary application is the CoreNex web portal, served at `/` by the versioned FastAPI gateway with PostgreSQL-backed workspaces. Start with the [deployment guide](docs/DEPLOYMENT_PHASE5.md) or [user guide](docs/USER_GUIDE_PHASE5.md). See the [design guidelines](UI_UX_GUIDELINES.md), [portal verification and screenshots](docs/UI_TESTING_REPORT.md), and [platform release report](docs/PHASE5_REPORT.md).
 
+## Run locally
+
+- **Windows with Python and PostgreSQL.** Follow the [Windows setup](docs/DEPLOYMENT_PHASE5.md#windows-local-run), then open [CoreNex on port 8050](http://127.0.0.1:8050/).
+- **Docker Compose.** Follow the [Compose setup](docs/DEPLOYMENT_PHASE5.md#compose), then open [CoreNex on port 8501](http://localhost:8501/).
+
+The public portal is available without an account. Use an account provisioned during setup to sign in and open its role workspace. See the [local verification steps](docs/DEPLOYMENT_PHASE5.md#verify-the-local-run).
+
 ## Phase guides
 
 | Phase | Detailed README |

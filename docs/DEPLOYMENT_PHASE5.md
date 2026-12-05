@@ -42,6 +42,20 @@ $env:CORENEX_BACKEND_URL = 'http://127.0.0.1:8050'
 
 Set `CORENEX_MODE=demonstration` on the API to enable the portal's synthetic sandbox. Set it on the compatibility workspace too if you run that client. Enable production only with a dedicated database, approved artifacts, backups, access controls, TLS at the reverse proxy and an appropriate retention schedule. The runtime uses single-process rate limits, so multi-worker deployments need a shared gateway limiter.
 
+## Verify the local run
+
+Leave the API running and use a separate PowerShell terminal. The four requests below should return HTTP 200. For Compose, change `$portalBase` to `http://localhost:8501` or your configured UI port.
+
+```powershell
+$portalBase = 'http://127.0.0.1:8050'
+foreach ($route in @('/health/ready', '/', '/skill-demand', '/sign-in')) {
+    $result = Invoke-WebRequest -Uri "$portalBase$route" -TimeoutSec 10 -ErrorAction Stop
+    "$route returned $($result.StatusCode)"
+}
+```
+
+Open `/sign-in` on the same origin and sign in with an account provisioned during setup. The example `learner`, `faculty`, `policy`, and `admin` accounts should open the Student, Institution, Policymaker, and Administrator workspaces respectively. If `/health/ready` fails, check PostgreSQL connectivity, the runtime DSN, and whether migration finished. Keep local credentials in protected files outside Git.
+
 ## Compose
 
 Docker Engine and Compose v2 are required. Run in a clone with the DVC assets above. Generate credentials once and protect the secret directory with host filesystem permissions. On Windows, restrict its ACL to the operator. On Linux, the generator restricts the directory and makes each mounted file readable inside only the containers that receive it.
