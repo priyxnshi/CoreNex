@@ -55,6 +55,7 @@ services:
       CORENEX_GAP_RELEASE: ${CORENEX_GAP_RELEASE:-}
       CORENEX_CURRICULUM_CATALOG: ${CORENEX_CURRICULUM_CATALOG:-}
     secrets: [runtime-dsn, metrics-token]
+    ports: ["127.0.0.1:${CORENEX_UI_PORT:-8501}:8050"]
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -63,6 +64,7 @@ services:
       interval: 10s
       retries: 12
   frontend:
+    profiles: [legacy-ui]
     image: ${CORENEX_UI_IMAGE:-corenex-ui:local}
     build:
       context: .
@@ -73,7 +75,7 @@ services:
     environment:
       CORENEX_BACKEND_URL: http://backend:8050
       CORENEX_MODE: ${CORENEX_MODE:-development}
-    ports: ["127.0.0.1:${CORENEX_UI_PORT:-8501}:8501"]
+    ports: ["127.0.0.1:${CORENEX_LEGACY_UI_PORT:-8502}:8501"]
     healthcheck:
       test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health', timeout=3)"]
       interval: 10s

@@ -27,7 +27,13 @@ from corenex.forecasting.service import create_app as forecast_app
 from corenex.supply.service import create_app as supply_app
 
 from .access import Store
-from .evidence import approved_assets, benchmark, read_readiness, snapshots
+from .evidence import (
+    approved_assets,
+    benchmark,
+    read_readiness,
+    snapshots,
+    warehouse_quality,
+)
 from .settings import ROOT, Settings, secret
 
 LOG = logging.getLogger("corenex.platform")
@@ -507,6 +513,7 @@ def create_app(
             volume = dict(counts)
         return {
             "warehouse": warehouse(),
+            "warehouse_quality": warehouse_quality(),
             "readiness": read_readiness(),
             "model_evaluation": benchmark(),
             "model_approvals": approvals,
@@ -570,6 +577,9 @@ def create_app(
             generate_latest(registry), media_type="text/plain; version=0.0.4"
         )
 
+    from corenex.portal.routes import attach_portal
+
+    attach_portal(app, settings)
     return app
 
 

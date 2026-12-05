@@ -1,6 +1,6 @@
 # Deploy CoreNex Phase 5
 
-The primary frontend is `streamlit_app.py`, the public-facing service is `corenex.platform.api:app`, and PostgreSQL is the persistence layer. The legacy prototype `app.py` remains available for historical inspection. Start with a local run or Compose on a small VM. The CPU model runs locally with its artifacts available. A public deployment needs a reverse proxy with HTTPS, restricted administration and a review of retention, allowed origins and capacity. Kubernetes is unnecessary for this release's scope.
+The public portal and role workspaces are served by `corenex.platform.api:app`. PostgreSQL is the persistence layer. The original Phase 5 Streamlit workspace and the historical prototype remain available separately. Start with a local run or Compose on a small VM. The CPU model runs locally with its artifacts available. A public deployment needs a reverse proxy with HTTPS that preserves the public host, restricted administration and a review of retention, allowed origins and capacity. Kubernetes is unnecessary for this release's scope.
 
 ## Windows local run
 
@@ -32,7 +32,7 @@ $env:CORENEX_ENABLE_NLP = '1'
 & $python -m uvicorn corenex.platform.api:app --host 127.0.0.1 --port 8050 --no-access-log
 ```
 
-In a separate terminal from CoreNex:
+Open the primary portal at [localhost port 8050](http://127.0.0.1:8050/). Use this same origin for sign-in and workspaces. Production sign-in requires HTTPS and a secure same-origin cookie. For the optional Phase 5 Streamlit compatibility workspace only, start a separate terminal from CoreNex:
 
 ```powershell
 $python = '.\.venv-phase5\Scripts\python.exe'
@@ -40,7 +40,7 @@ $env:CORENEX_BACKEND_URL = 'http://127.0.0.1:8050'
 & $python -m streamlit run streamlit_app.py --server.address 127.0.0.1 --server.headless true
 ```
 
-Open [CoreNex locally](http://localhost:8501). Set `CORENEX_MODE=demonstration` on both processes to enable the synthetic sandbox. Enable production only with a dedicated database, approved artifacts, backups, access controls, TLS at the reverse proxy and an appropriate retention schedule. The runtime uses single-process rate limits, so multi-worker deployments need a shared gateway limiter.
+Set `CORENEX_MODE=demonstration` on the API to enable the portal's synthetic sandbox. Set it on the compatibility workspace too if you run that client. Enable production only with a dedicated database, approved artifacts, backups, access controls, TLS at the reverse proxy and an appropriate retention schedule. The runtime uses single-process rate limits, so multi-worker deployments need a shared gateway limiter.
 
 ## Compose
 
@@ -54,7 +54,7 @@ docker compose --env-file .env.phase5 ps
 docker compose --env-file .env.phase5 exec backend python -m corenex.platform.ops account admin administrator
 ```
 
-Add `--profile monitoring` to include Prometheus on loopback port 9090. The database uses a named volume and remains on the internal bridge. A one-shot migration service applies SQL as owner and loads the approved warehouse release. Backend credentials can read selected warehouse tables, with column-only access for posting coverage, and have only the active account/session/profile/audit grants. The frontend receives no database credentials. For NLP, set `CORENEX_ENABLE_NLP=true` at build time and `CORENEX_NLP_RUNTIME=1` at deploy time, then mount the approved artifacts at the paths in the example environment file. For production images set `CORENEX_API_IMAGE` and `CORENEX_UI_IMAGE` to reviewed registry digests and use `up --no-build`. Back up the named database volume and keep the mounted inputs immutable.
+Open [CoreNex on port 8501](http://localhost:8501/). Add `--profile legacy-ui` for the optional Streamlit workspace on port 8502 or `--profile monitoring` for Prometheus on port 9090. The database uses a named volume and remains on the internal bridge. A one-shot migration service applies SQL as owner and loads the approved warehouse release. Backend credentials can read selected warehouse tables, with column-only access for posting coverage, and have only the active account/session/profile/audit grants. Browser clients receive no database credentials. For NLP, set `CORENEX_ENABLE_NLP=true` at build time and `CORENEX_NLP_RUNTIME=1` at deploy time, then mount the approved artifacts at the paths in the example environment file. For production images set `CORENEX_API_IMAGE` to a reviewed registry digest and use `up --no-build`. Set `CORENEX_UI_IMAGE` only when deploying the optional compatibility workspace. Back up the named database volume and keep the mounted inputs immutable.
 
 ## Production model and release controls
 

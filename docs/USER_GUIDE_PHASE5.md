@@ -1,6 +1,6 @@
 # CoreNex user guide
 
-Use your assigned account on the local or institution-hosted workspace. The sidebar shows your role's dashboard, data and provenance, and the demonstration sandbox when enabled. Sign out to revoke the session. The example local endpoint is [localhost port 8501](http://localhost:8501).
+Browse public insights and methodology from the masthead, or select **Workspace sign in** to enter your assigned workspace. The workspace navigation links to your role’s sections and the demonstration sandbox when enabled. Use **Sign out** to revoke the session. The [Compose portal](http://localhost:8501/) and [direct API portal](http://127.0.0.1:8050/) use different local ports.
 
 - **Students** can save standardized ESCO IDs to a self-reported profile, extract and map skills from approved job-description text, and compare the profile with the linked reference occupation. Select a cohort, month and forecast horizon to request forecasts, emerging skills and learning priorities. A recommendation includes the measured gap, confidence, evidence, rationale and pathway when the catalogue supports one.
 - **Institutions** select the academic year for their assigned institution, inspect documented skill coverage, analyze permitted syllabus text, and download coverage evidence or an eligible gap report. The IISc 2016–17 pilot shows what one archived course documented. A market comparison needs a complete reviewed curriculum for the matched occupation and period.

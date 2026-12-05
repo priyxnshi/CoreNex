@@ -84,6 +84,24 @@ def benchmark():
     }
 
 
+def warehouse_quality():
+    records = read_json(DATA / "processed" / "quality.json")
+    return [
+        {
+            "asset": name,
+            "rows": item.get("rows"),
+            "duplicate_rows": item.get("duplicate_rows"),
+            "missing_fields": {
+                field: count
+                for field, count in item.get("missing_count", {}).items()
+                if count
+            },
+        }
+        for name, item in sorted(records.items())
+        if isinstance(item, dict) and "rows" in item
+    ]
+
+
 def snapshots():
     path = DATA / "phase3-public" / "jobspiq-descriptive.csv"
     rows = []

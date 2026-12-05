@@ -2,6 +2,8 @@
 
 ## 5 December 2026
 
+**Portal redesign** — The public pages and four authenticated workspaces now share a server-rendered CoreNex design system, evidence-aware filters, source notes, exports and accessibility controls. Chromium verified all four journeys at responsive widths. Full Hindi content, independent assistive-technology review, and live market forecasts and supply gaps remain open. [UI/UX guidelines](UI_UX_GUIDELINES.md) · [Portal verification](docs/UI_TESTING_REPORT.md)
+
 **Phase 5 release candidate** — The integrated workspace, role controls, PostgreSQL deployment path, monitoring and synthetic demonstration are implemented. Real market forecasting, supply validation and faculty/user acceptance remain open. [Phase 5 report](docs/PHASE5_REPORT.md)
 
 **Current milestone** — Phase 4 implementation and curriculum pilot. The IISc outline documents C++ exposure in one historical course. No comparable assessed entrant supply or Phase 3 market forecasts were available for a real SGI. Faculty agreement and user rating remain unmeasured. [Phase 4 report](docs/PHASE4_REPORT.md)

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="{{ locale }}" data-language="{{ locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ title }} — evidence on India's technology labour market, skills and future workforce needs from the independent CoreNex project.">
+  <title>{{ title }} | CoreNex</title>
+  <link rel="stylesheet" href="/portal-static/portal.css">
+  <script src="/portal-static/portal.js" type="module"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">{{ 'मुख्य सामग्री पर जाएँ' if locale == 'hi' else 'Skip to main content' }}</a>
+<header>
+  <div class="utility"><div class="frame utility-inner">
+    <span class="independent"><span class="utility-dot" aria-hidden="true"></span>{{ 'स्वतंत्र शोध परियोजना' if locale == 'hi' else 'Independent research project' }}</span>
+    <nav class="utility-links" aria-label="{{ 'उपयोगी लिंक' if locale == 'hi' else 'Utilities' }}">
+      <a href="/accessibility{% if locale == 'hi' %}?lang=hi{% endif %}">{{ 'सुलभता' if locale == 'hi' else 'Accessibility' }}</a>
+      <a href="/sitemap{% if locale == 'hi' %}?lang=hi{% endif %}">{{ 'साइट मानचित्र' if locale == 'hi' else 'Sitemap' }}</a>
+      <a href="/help{% if locale == 'hi' %}?lang=hi{% endif %}">{{ 'सहायता' if locale == 'hi' else 'Help' }}</a>
+      <a href="/contact{% if locale == 'hi' %}?lang=hi{% endif %}">{{ 'संपर्क' if locale == 'hi' else 'Contact' }}</a>
+      <span class="size-controls" role="group" aria-label="{{ 'पाठ का आकार' if locale == 'hi' else 'Text size' }}">
+        <button type="button" data-text-size="-1" aria-label="A−: {{ 'पाठ का आकार घटाएँ' if locale == 'hi' else 'Decrease text size' }}">A−</button>
+        <button type="button" data-text-size="0" aria-label="{{ 'पाठ का आकार रीसेट करें' if locale == 'hi' else 'Reset text size' }}">A</button>
+        <button type="button" data-text-size="1" aria-label="A+: {{ 'पाठ का आकार बढ़ाएँ' if locale == 'hi' else 'Increase text size' }}">A+</button>
+      </span>
+      <button type="button" class="contrast-control" id="contrast" aria-pressed="false" aria-label="{{ 'उच्च कंट्रास्ट' if locale == 'hi' else 'High contrast' }}"><span aria-hidden="true">◐</span></button>
+      <span class="language-links"><a href="{{ language_links.en }}" lang="en" {% if locale == 'en' %}aria-current="true"{% endif %}>English</a> <span aria-hidden="true">/</span> <a href="{{ language_links.hi }}" lang="hi" {% if locale == 'hi' %}aria-current="true"{% endif %}>हिन्दी</a></span>
+    </nav>
+  </div></div>
+  <div class="frame masthead">
+    <a class="brand" href="/{% if locale == 'hi' %}?lang=hi{% endif %}"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-copy"><strong>CoreNex</strong><span lang="en">AI-Enabled Labour Market Intelligence and Skill Demand-Supply Forecasting Platform</span></span></a>
+    <div class="mast-actions">
+      {% if user %}<a class="button outline" href="/workspace/{{ user.role }}">{{ 'कार्यक्षेत्र' if locale == 'hi' else 'My workspace' }}</a><button class="text-button" id="sign-out" type="button">{{ 'साइन आउट' if locale == 'hi' else 'Sign out' }}</button>
+      {% else %}<a class="button outline" href="/sign-in{% if locale == 'hi' %}?lang=hi{% endif %}">{{ 'साइन इन' if locale == 'hi' else 'Workspace sign in' }} <span aria-hidden="true">↗</span></a>{% endif %}
+    </div>
+    <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav">{{ 'नेविगेशन' if locale == 'hi' else 'Menu' }} <span aria-hidden="true">☰</span></button>
+  </div>
+  <nav class="primary-nav" id="primary-nav" aria-label="{{ 'मुख्य नेविगेशन' if locale == 'hi' else 'Primary navigation' }}"><ul class="frame">
+    {% for href, english, hindi in nav %}<li><a href="{{ href }}{% if locale == 'hi' %}?lang=hi{% endif %}" {% if path == href %}aria-current="page"{% endif %}>{{ hindi if locale == 'hi' else english }}</a></li>{% endfor %}
+  </ul></nav>
+</header>
+{% if locale == 'hi' %}<div class="language-note"><div class="frame">मुख्य नेविगेशन और परिचय हिन्दी में हैं। विस्तृत विश्लेषण और रिपोर्ट अंग्रेज़ी में हैं।</div></div>{% endif %}
+{% if path != '/' %}<nav class="frame breadcrumbs" aria-label="{{ 'पृष्ठ पथ' if locale == 'hi' else 'Breadcrumb' }}"><ol><li><a href="/{% if locale == 'hi' %}?lang=hi{% endif %}">{{ 'मुखपृष्ठ' if locale == 'hi' else 'Home' }}</a></li>{% if workspace %}<li>Workspace</li>{% endif %}<li aria-current="page">{{ title }}</li></ol></nav>{% endif %}
+<main id="main-content" tabindex="-1">{% block content %}{% endblock %}</main>
+<footer class="footer" {% if locale == 'hi' %}lang="en"{% endif %}>
+  <div class="frame footer-grid">
+    <section><h2>CoreNex</h2><p>CoreNex is an independent labour-market intelligence project. Its analytical outputs are estimates based on available datasets and modelling assumptions. They should not be interpreted as official Government of India statistics.</p></section>
+    <section><h2>Explore</h2><a href="/about">About CoreNex</a><a href="/insights">Labour Market Insights</a><a href="/research">Research and Reports</a><a href="/sitemap">Sitemap</a></section>
+    <section><h2>Data and support</h2><a href="/methodology">Data sources and methodology</a><a href="{{ project }}#project-documentation">Documentation</a><a href="/accessibility">Accessibility statement</a><a href="/contact">Contact</a></section>
+    <section><h2>Policies and release</h2><a href="/privacy">Privacy</a><a href="/terms">Terms of use</a><a href="/help">Help</a><p>Evidence audit {{ evidence.readiness.audit_as_of|date_label }}<br>Latest snapshot {{ (evidence.dates[0] if evidence.dates else none)|date_label }}<br><a href="{{ project }}/releases/tag/v0.5.0-rc2">Platform release v0.5.0-rc2</a></p></section>
+  </div>
+  <div class="footer-base"><div class="frame"><span>CoreNex · India technology labour market</span><a href="#main-content">Back to content ↑</a></div></div>
+</footer>
+<div id="global-status" class="visually-hidden" role="status" aria-live="polite"></div>
+</body>
+</html>

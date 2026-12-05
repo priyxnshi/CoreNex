@@ -1,0 +1,9 @@
+{% macro status(text, tone='info') %}<span class="status {{ tone }}"><span aria-hidden="true"></span>{{ text }}</span>{% endmacro %}
+{% macro empty(title, detail) %}<div class="empty" role="status"><strong>{{ title }}</strong><p>{{ detail }}</p></div>{% endmacro %}
+{% macro page_intro(title, description) %}<div class="page-intro"><h1>{{ title }}</h1><p>{{ description }}</p></div>{% endmacro %}
+{% macro meters(rows, label='skill', metric='share', units='%', maximum=100) %}
+<ol class="meters">{% for row in rows %}<li><div class="measure-label"><span>{{ row[label] }}</span><strong>{{ row[metric] }}{{ units }}</strong></div><meter min="0" max="{{ maximum }}" value="{{ row[metric] }}" aria-label="{{ row[label] }}" aria-valuetext="{{ row[metric] }}{{ units }}">{{ row[metric] }}{{ units }}</meter></li>{% endfor %}</ol>
+{% endmacro %}
+{% macro evidence_tags(evidence) %}
+<div class="status-line">{{ status('Observed snapshot', 'observed') }}{% if evidence.readiness.forecast_status == 'insufficient_history' %}{{ status('Forecast history insufficient', 'warning') }}{% elif evidence.readiness.forecast_status == 'audit_missing' %}{{ status('Forecast audit unavailable', 'warning') }}{% endif %}</div>
+{% endmacro %}
